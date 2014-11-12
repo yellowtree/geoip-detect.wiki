@@ -15,7 +15,7 @@ Cons:
 Pro:
 * Current code continues to work (except exotic checks, such as "instanceof" etc)
 
-c) New method names for v2 (api_v2.php) and a wrapper for v1.<br>
+c) New method names for v2 (api_v2.php -> geoip_detect2_get_info_from_ip) and a wrapper for v1.<br>
 Pro: 
 * Easy, Current code continues to work, @deprecated-Annotation possible<br>
 
