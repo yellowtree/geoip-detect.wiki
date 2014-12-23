@@ -11,6 +11,7 @@ This is a major change ...
 In order to preserve backwards compatibility, the new API got new functions:
 
 `function geoip_detect2_get_info_from_ip($ip, $locales = null) { ... }`
+
 `function geoip_detect2_get_info_from_current_ip($locales = null) { ... }`
 
 As you can see, you can now indicate a language that you want your labels in. Not all names are translated in all languages, so you can give an fallback order (`array('de', 'en')` means "German if possible, English otherwise"). [List of supported locales](http://dev.maxmind.com/geoip/geoip2/web-services/#Languages) By default (null), it uses the current wordpress (backend) language for names or english as fallback. It also respects the [WPML](www.wpml.org) current language if present.
