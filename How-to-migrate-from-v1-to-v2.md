@@ -20,6 +20,12 @@ Note that unlike the MaxMind API, the plugin functions do not throw exceptions. 
 
 `$reader = geoip_detect2_get_reader();`
 
+## API changes
+
+* If the client IP is a public IP, but no information is found in the IP database, the API no longer falls back to the information of the server. If you need a default value, you can implement it e.g. as a filter.
+* This also means that CLI usage is no longer supported.
+* The API no longer returns null if there is no information about this IP, but an empty GeoIP object instead.
+
 ## Old Function Names / Legacy Code
 
 The old function names return the same data structure as before, but internally still uses the v2-Database. 
