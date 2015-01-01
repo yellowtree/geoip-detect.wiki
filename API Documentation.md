@@ -1,0 +1,83 @@
+## Functions
+
+<pre>
+/**
+ * Get Geo-Information for a specific IP
+ * @param string 				$ip IP-Adress (IPv4 or IPv6). 'me' is the current IP of the server.
+ * @param array(string)			List of locale codes to use in name property
+ * 								from most preferred to least preferred. (Default: Site language, en)
+ * @return GeoIp2\Model\City	GeoInformation.
+ * 
+ * @see https://github.com/maxmind/GeoIP2-php				API Usage
+ * @see http://dev.maxmind.com/geoip/geoip2/web-services/	API Documentation
+ */
+function geoip_detect2_get_info_from_ip($ip, $locales = null) { ... }
+</pre>
+
+<pre>
+/**
+ * Get Geo-Information for the current IP
+ * @param array(string)			List of locale codes to use in name property
+ * 								from most preferred to least preferred.
+ * @return GeoIp2\Model\City	GeoInformation.
+ */
+function geoip_detect2_get_info_from_current_ip($locales = null) { ... }
+</pre>
+
+<pre>
+/**
+ * Get the Maxmind Reader
+ * (Use this if you want to use other methods than "city" or otherwise customize behavior.)
+ * 
+ * @param array(string)			List of locale codes to use in name property
+ * 								from most preferred to least preferred. (Default: Site language, en)
+ * @return GeoIp2\Database\Reader The reader, ready to do its work. Don't forget to `close()` it afterwards. NULL if file not found (or other problems).
+ */
+function geoip_detect2_get_reader($locales = null) { ... }
+</pre>
+
+<pre>
+/**
+ * Sometimes we can only see an local IP adress (local development environment.)
+ * In this case we need to ask an internet server which IP adress our internet connection has.
+ * 
+ * @return string The detected IPv4 Adress. If none is found, '0.0.0.0' is returned instead.
+ */
+function geoip_detect2_get_external_ip_adress() { ... }
+</pre>
+
+This function is used automatically if the API sees an local IP adress (IPv4 or IPv6).
+
+<pre>
+/**
+ * Get client IP (even if it is behind a reverse proxy)
+ * For security reasons, the reverse proxy usage has to be enabled on the settings page.
+ * 
+ * @return string Client Ip (IPv4 or IPv6)
+ */
+function geoip_detect_get_client_ip() { ... }
+</pre>
+
+## Shortcode
+
+Examples:
+
+`[geoip_detect2 property="country"]` -> Germany<br />
+`[geoip_detect2 property="country.isoCode"]` -> de
+
+`[geoip_detect2 property="country" lang="de"]` -> Deutschland<br />
+`[geoip_detect2 property="country.confidence" default="default value"]` -> default value
+
+<pre>
+@param string $property		Property to read. Instead of '->', use '.'
+@param string $lang			Language (optional. If not set, current site language is used.)
+@param string $default 		Default Value that will be shown if value not set (optional)
+</pre>
+
+### Where can I use this shortcode?
+
+It works in a post or page content, but not in a title. 
+
+### It doesn't work. Why?
+
+Check the HTML to see error messages that are commented out (`<!-- ... -->`).
