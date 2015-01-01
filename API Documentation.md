@@ -68,7 +68,7 @@ Examples:
 `[geoip_detect2 property="country" lang="de"]` -> Deutschland<br />
 `[geoip_detect2 property="country.confidence" default="default value"]` -> default value
 
-```php
+```
 @param string $property		Property to read. Instead of '->', use '.'
 @param string $lang			Language (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be shown if value not set (optional)

@@ -8,7 +8,7 @@ This enables language support for city/country/continent names, for instance.
 
 ## New Function Names
 
-In order to preserve backwards compatibility, the new API got [new functions](API Documentation.md):
+In order to preserve backwards compatibility, the new API got [new functions](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Documentation):
 
 `function geoip_detect2_get_info_from_ip($ip, $locales = null) { ... }`
 
