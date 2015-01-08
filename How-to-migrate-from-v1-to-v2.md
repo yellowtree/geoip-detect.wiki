@@ -14,13 +14,18 @@ In order to preserve backwards compatibility, the new API got [new functions](ht
 
 `function geoip_detect2_get_info_from_current_ip($locales = null) { ... }`
 
-As you can see, you can now indicate a language that you want your labels in. Not all names are translated in all languages, so you can give an fallback order (`array('de', 'en')` means "German if possible, English otherwise"). [List of supported locales](http://dev.maxmind.com/geoip/geoip2/web-services/#Languages) By default (null), it uses the current wordpress (backend) language for names or english as fallback.
+As you can see, you can now indicate a language that you want your labels in. Not all names are translated in all languages, so you can give an fallback order (`array('de', 'en')` means "German if possible, English otherwise". Also see [List of supported locales](http://dev.maxmind.com/geoip/geoip2/web-services/#Languages) ). By default (null), it uses the current wordpress (backend) language for names or english as fallback.
 
 Note that unlike the MaxMind API, the plugin functions do not throw exceptions (when IP invalid, no data available or other errors) - instead, they return an object that returns NULL for every property name. If you want to see the exceptions to get more details about why a specific request failed, you can get the MaxMind Reader object and proceed as in their [PHP Documentation](https://github.com/maxmind/GeoIP2-php):
 
 `$reader = geoip_detect2_get_reader();`
 
 The Functions return a \GeoIp2\Model\City-Object. The Backend (under Tools) will help you get started. For all properties, refer to the [Maxmind API Documentation](http://dev.maxmind.com/geoip/geoip2/web-services/). If you use a property that is not described there (e.g. because of a typo) the object will throw a RuntimeException. This is by design to make it more discoverable while coding.
+
+## New shortcode
+
+The shortcode now supports language selection as well.
+See [Documentation](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Documentation).
 
 ## API changes
 
