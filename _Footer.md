@@ -1,0 +1,1 @@
+_Content is available under [Creative Commons Attribution-Share Alike 3.0 Unported License](http://creativecommons.org/licenses/by-sa/3.0/)._
