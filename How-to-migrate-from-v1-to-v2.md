@@ -29,7 +29,7 @@ See [Documentation](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Docum
 
 ## API changes
 
-* If the client IP is a public IP, but no information is found in the IP database, the API no longer falls back to the information of the server. If you need a default value, you can implement it e.g. as a filter.
+* If the client IP is a public IP, but no information is found in the IP database, the API no longer falls back to the information of the server.
 * This also means that CLI usage is no longer supported.
 * The API no longer returns null if there is no information about this IP, but an empty GeoIP object instead.
 
