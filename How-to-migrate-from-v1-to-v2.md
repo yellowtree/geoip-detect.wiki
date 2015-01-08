@@ -1,3 +1,9 @@
+<pre>
+TL;DR
+
+The Plugin now uses a completely rewritten API from Maxmind. Most of your legacy code should continue to work, if not, read this document to find out why.
+</pre>
+
 ## What's New
 
 MaxMind released a new version of their library that is accessing the database, as well as a new database file:
