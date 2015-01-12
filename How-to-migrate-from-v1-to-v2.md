@@ -5,7 +5,7 @@ The Plugin now uses a completely rewritten API from Maxmind.
 Most of your legacy code should continue to work, 
 if not, read this document to find out why.
 
-Update the database file manually,
+Go to Tools > GeoIP Detection and click on "Update now",
 so that the plugin can load the new database.
 </pre>
 
