@@ -5,7 +5,8 @@ The Plugin now uses a completely rewritten API from Maxmind.
 Most of your legacy code should continue to work, 
 if not, read this document to find out why.
 
-Update the database file manually once so that the plugin loads the new database.
+Update the database file manually,
+so that the plugin can load the new database.
 </pre>
 
 ## What's New
