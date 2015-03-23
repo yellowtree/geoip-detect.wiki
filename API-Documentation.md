@@ -38,6 +38,15 @@ function geoip_detect2_get_reader($locales = null) { ... }
 
 ```php
 /**
+ * Return a human-readable label of the currently chosen source.
+ * @return string The label.
+ */
+function geoip_detect2_get_current_source_description()
+```
+
+
+```php
+/**
  * Sometimes we can only see an local IP adress (local development environment.)
  * In this case we need to ask an internet server which IP adress our internet connection has.
  * 
