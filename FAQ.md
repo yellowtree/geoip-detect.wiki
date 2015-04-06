@@ -29,7 +29,7 @@ Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query,
 
 * If you choose "automatic", this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option. However, beware that the Lite database is not licensed GPL, but Creative Commons ShareAlike-Attribution (see FAQ below).
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
-* Column _Cost_: Please refer to the (vendor site)[https://www.maxmind.com/en/home] to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
+* Column _Cost_: Please refer to the [vendor site](https://www.maxmind.com/en/home) to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup, the File-based APIs only about 0.01 second. 
 
