@@ -14,7 +14,7 @@ Or, add the plugin shortcode somewhere in the page or post content:
 
     Wie ist das Wetter in [geoip_detect2 property="country.name" lang="de" default="ihrem Land"] ?
 
-For more information, check the [API Documentation](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Documentation).  
+For more information, check the [API Documentation](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Documentation) and [API Usage Examples](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Usage-Examples).  
 
 ## Which data source should I choose?
 

@@ -3,23 +3,29 @@
 ```php
 /**
  * Get Geo-Information for a specific IP
- * @param string 				$ip IP-Adress (IPv4 or IPv6). 'me' is the current IP of the server.
- * @param array(string)			List of locale codes to use in name property
- * 								from most preferred to least preferred. (Default: Site language, en)
- * @return GeoIp2\Model\City	GeoInformation.
+ * @param string 			$ip 		IP-Adress (IPv4 or IPv6). 'me' is the current IP of the server.
+ * @param array(string)		$locales 	List of locale codes to use in name property
+ * 										from most preferred to least preferred. (Default: Site language, en)
+ * @param boolean			$skipCache	TRUE: Do not use cache for this request. 
+ * @return YellowTree\GeoipDetect\DataSources\City	GeoInformation. (Actually, this is a subclass of \GeoIp2\Model\City)
  * 
  * @see https://github.com/maxmind/GeoIP2-php				API Usage
  * @see http://dev.maxmind.com/geoip/geoip2/web-services/	API Documentation
+ *
+ * @since 2.4.0 New parameter $skipCache
  */
-function geoip_detect2_get_info_from_ip($ip, $locales = null) { ... }
+function geoip_detect2_get_info_from_ip($ip, $locales = null, $skipCache = false) { ... }
 ```
+
+```YellowTree\GeoipDetect\DataSources\City``` is a subclass of ```GeoIp2\Model\City``` and yes, for simplicity this object type is always used even if one of the country data sources is used.
 
 ```php
 /**
  * Get Geo-Information for the current IP
+ * 
  * @param array(string)			List of locale codes to use in name property
- * 								from most preferred to least preferred.
- * @return GeoIp2\Model\City	GeoInformation.
+ * 								from most preferred to least preferred. (Default: Site language, en)
+ * @return YellowTree\GeoipDetect\DataSources\City	GeoInformation.
  */
 function geoip_detect2_get_info_from_current_ip($locales = null) { ... }
 ```
@@ -29,9 +35,11 @@ function geoip_detect2_get_info_from_current_ip($locales = null) { ... }
  * Get the Maxmind Reader
  * (Use this if you want to use other methods than "city" or otherwise customize behavior.)
  * 
- * @param array(string)			List of locale codes to use in name property
- * 								from most preferred to least preferred. (Default: Site language, en)
- * @return GeoIp2\Database\Reader The reader, ready to do its work. Don't forget to `close()` it afterwards. NULL if file not found (or other problems).
+ * @param array(string)				List of locale codes to use in name property
+ * 									from most preferred to least preferred. (Default: Site language, en)
+ * 
+ * @return \YellowTree\GeoipDetect\DataSources\ReaderInterface 	The reader, ready to do its work. Don't forget to `close()` it afterwards. NULL if file not found (or other problems).
+ * 									NULL if initialization went wrong (e.g., File not found.)
  */
 function geoip_detect2_get_reader($locales = null) { ... }
 ```
@@ -39,9 +47,11 @@ function geoip_detect2_get_reader($locales = null) { ... }
 ```php
 /**
  * Return a human-readable label of the currently chosen source.
+ * @param string|object Id of the source or the returned record
  * @return string The label.
+ * @since 2.4.0 new parameter $source
  */
-function geoip_detect2_get_current_source_description()
+function geoip_detect2_get_current_source_description($source = null) { ... }
 ```
 
 
