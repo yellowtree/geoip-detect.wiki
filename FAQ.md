@@ -14,7 +14,7 @@ Or, add the plugin shortcode somewhere in the page or post content:
 
     Wie ist das Wetter in [geoip_detect2 property="country.name" lang="de" default="ihrem Land"] ?
 
-For more information, check the [API Documentation](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Documentation) and [API Usage Examples](https://github.com/yellowtree/wp-geoip-detect/wiki/API-Usage-Examples).  
+For more information, check the [[API Documentation]] and [[API Usage Examples]].  
 
 ## Which data source should I choose?
 
@@ -31,7 +31,7 @@ Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query,
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
 * Column _Cost_: Please refer to the [vendor site](https://www.maxmind.com/en/home) to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
-* Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup, the File-based APIs only about 0.01 second. 
+* Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 
 
 
 ## The Maxmind Lite databases are licensed Creative Commons ShareAlike-Attribution. When do I need to give attribution?

@@ -17,7 +17,7 @@
 function geoip_detect2_get_info_from_ip($ip, $locales = null, $skipCache = false) { ... }
 ```
 
-```YellowTree\GeoipDetect\DataSources\City``` is a subclass of ```GeoIp2\Model\City``` and yes, for simplicity this object type is always used even if one of the country data sources is used.
+```YellowTree\GeoipDetect\DataSources\City``` is a subclass of ```GeoIp2\Model\City``` and yes, for simplicity this object type is always used even if one of the country data sources is used. See the list of [[Record Properties]] that were added.
 
 ```php
 /**
