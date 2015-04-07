@@ -8,7 +8,7 @@ if ($userInfo->country->isoCode == 'de')
     echo 'Hallo! Schön dass Sie hier sind!';
 ```
 
-To see which property names are supported, refer to the [Lookup page](http://wordpress.org/plugins/geoip-detect/screenshots/).
+To see which property names are supported, refer to the list of [[Record Properties]] or to the plugin's Lookup page.
 
 Or, add the plugin shortcode somewhere in the page or post content:
 
