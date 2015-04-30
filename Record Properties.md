@@ -20,3 +20,10 @@ $record->extra->source
 (since 2.4.0)
 Source that this record is coming from.
 
+```php
+$record->extra->error
+```
+(since 2.4.0)
+
+Error message of this lookup, if any. In error case $record->isEmpty is TRUE.
+

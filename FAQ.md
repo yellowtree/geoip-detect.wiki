@@ -33,6 +33,14 @@ Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query,
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 
 
+## Can I change the time period how long the data is cached?
+
+By default, lookups via Web-API are cached for 7 days. If you want to define a different time span, add this code somewhere in your theme or plugin:
+
+```php
+if (!defined('GEOIP_DETECT_READER_CACHE_TIME'))
+	define('GEOIP_DETECT_READER_CACHE_TIME', 14 * DAY_IN_SECONDS);
+```
 
 ## The Maxmind Lite databases are licensed Creative Commons ShareAlike-Attribution. When do I need to give attribution?
 
@@ -55,3 +63,4 @@ http://dev.maxmind.com/geoip/geoip2/geolite2/
 ## Does this plugin work in a MultiSite-Network environment?
 
 Maybe. I haven't tested it.
+
