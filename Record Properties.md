@@ -1,6 +1,7 @@
 Additional to the  [Maxmind properties](http://dev.maxmind.com/geoip/geoip2/web-services/), this wordpress plugin adds some properties:
 
 
+<br />
 ```php
 $record->isEmpty
 ```
@@ -9,6 +10,7 @@ $record->isEmpty
 TRUE if the record does not contain any data. This can happen because not every IP has related information.
 
 
+<br />
 ```php
 $record->extra->cached
 ```
@@ -17,6 +19,7 @@ $record->extra->cached
 A unix timestamp if cached (contains the time when it was cached)
 
 
+<br />
 ```php
 $record->extra->source
 ```
@@ -24,6 +27,7 @@ $record->extra->source
 Source that this record is coming from.
 
 
+<br />
 ```php
 $record->extra->error
 ```
