@@ -97,17 +97,19 @@ Examples:
 `[geoip_detect2 property="country.isoCode"]` -> de
 
 `[geoip_detect2 property="country" lang="de"]` -> Deutschland<br />
+`[geoip_detect2 property="country" lang="fr,de"]` -> Allemagne<br />
 `[geoip_detect2 property="country.confidence" default="default value"]` -> default value
 
 ```
 @param string $property		Property to read. Instead of '->', use '.'
-@param string $lang			Language (optional. If not set, current site language is used.)
+@param string $lang			Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be shown if value not set (optional)
+@param string $skipCache	if 'true': Do not cache value
 ```
 
 ### Where can I use this shortcode?
 
-It works in a post or page content, but not in a title. 
+It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).
 
 ### It doesn't work. Why?
 
