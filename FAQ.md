@@ -64,3 +64,12 @@ http://dev.maxmind.com/geoip/geoip2/geolite2/
 
 Maybe. I haven't tested it.
 
+## What you mean by "This plugin is charity-ware"?
+
+I have decided against trying to make this plugin profitable. Also, the work project I have been developing this for is long finished. If you want to encourage me to keep on maintaining this, and say "thank you for your work", please consider donating for this charity:
+
+[Youth With A Mission, Hainichen, Germany](http://www.jmem-hainichen.de/homepage) is a christian non-profit organisation whose main aim is to strengthen the value of family in society. I did my civil service there and still try to support them when I can. 
+
+[Paypal Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BSYUZHS8FH3CL)
+
+If you are living in Germany and like to have a tax-deductible receipt, please do it by [bank account](http://www.jmem-hainichen.de/donate) and give them your address.
