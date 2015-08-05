@@ -111,6 +111,7 @@ Examples:
 
 ### Get detected client ip
 (since 2.5.2)
+
 `[geoip_detect2_get_client_ip]`
 
 IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if they are configured on the options page.
