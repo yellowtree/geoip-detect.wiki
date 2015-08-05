@@ -110,19 +110,20 @@ Examples:
 ```
 
 ### Get detected client ip
-
+(since 2.5.2)
 `[geoip_detect2_get_client_ip]`
 
 IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if they are configured on the options page.
 
 ### Get the external IP of the server
+(since 2.5.2)
 
 `[geoip_detect2_get_external_ip_adress]`
 
 This will always be the IPv4 address.
 
 
-### Where can I use this shortcode?
+### Where can I use these shortcodes?
 
 It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).
 
