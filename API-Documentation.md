@@ -109,17 +109,24 @@ Examples:
 @param string $skipCache	if 'true': Do not cache value
 ```
 
+### Get a human-readable source description
+(since 2.5.2)
+
+`[geoip_detect2_get_current_source_description]` -> 
+
+Print a human-readable label of the currently chosen source.
+
 ### Get detected client ip
 (since 2.5.2)
 
-`[geoip_detect2_get_client_ip]`
+`[geoip_detect2_get_client_ip]` -> 173.18.0.20
 
 IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if they are configured on the options page.
 
 ### Get the external IP of the server
 (since 2.5.2)
 
-`[geoip_detect2_get_external_ip_adress]`
+`[geoip_detect2_get_external_ip_adress]` -> 173.194.116.196
 
 This will always be the IPv4 address.
 
