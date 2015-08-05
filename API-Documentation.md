@@ -89,7 +89,9 @@ This function is used automatically if the API sees an local IP adress (IPv4 or 
 function geoip_detect2_get_client_ip() { ... }
 ```
 
-## Shortcode
+## Shortcodes
+
+### GeoIP Information
 
 Examples:
 
@@ -106,6 +108,19 @@ Examples:
 @param string $default 		Default Value that will be shown if value not set (optional)
 @param string $skipCache	if 'true': Do not cache value
 ```
+
+### Get detected client ip
+
+`[geoip_detect2_get_client_ip]`
+
+IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if they are configured on the options page.
+
+### Get the external IP of the server
+
+`[geoip_detect2_get_external_ip_adress]`
+
+This will always be the IPv4 address.
+
 
 ### Where can I use this shortcode?
 
