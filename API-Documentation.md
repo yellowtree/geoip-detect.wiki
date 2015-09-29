@@ -138,3 +138,21 @@ It works in a post or page content, but not in a title. If you use it in your th
 ### It doesn't work. Why?
 
 Check the HTML to see error messages that are commented out (`<!-- ... -->`).
+
+## JS API
+(since 2.6.0)
+
+` `
+
+The function `geoip_detect2_get_info_from_current_ip($locales = null)` can be called via JS, if the option "..." is enabled.
+If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
+
+This is how you'd write it in jQuery:
+```js
+$.
+```
+
+Result:
+```
+
+```
