@@ -151,8 +151,23 @@ The locales parameter is optional (default: current site language or english, as
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
 This is how you'd write it in jQuery:
+```php
+wp_enqueue_script('geoip-detect-js');
+```
+
 ```js
-$.ajax('<your-site>/wp-admin/
+// Example usage
+
+jQuery(document).ready(function($) {
+	geoip_detect_ajax_promise('de, en')
+	.done(function(data) {
+		// Ok case
+		$('.site-description').text(geoip_get_property_value(data, 'country.name'));
+	}).fail(function(data) {
+		// Error case
+		console.log('Error: ' + data.error);
+	});
+});
 ```
 
 Result:
