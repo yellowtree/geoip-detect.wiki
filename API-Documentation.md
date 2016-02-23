@@ -6,7 +6,10 @@
  * @param string 			$ip 		IP-Adress (IPv4 or IPv6). 'me' is the current IP of the server.
  * @param array(string)		$locales 	List of locale codes to use in name property
  * 										from most preferred to least preferred. (Default: Site language, en)
- * @param boolean			$skipCache	TRUE: Do not use cache for this request. 
+ * @param array				Property names with options.
+ * 		@param boolean 		$skipCache		TRUE: Do not use cache for this request. (Default: FALSE)
+ * 		@param float 		$timeout		Total transaction timeout in seconds (Precision+HostIP.info API only) 
+ * 		@param int			$connectTimeout Initial connection timeout in seconds (Precision API only)
  * @return YellowTree\GeoipDetect\DataSources\City	GeoInformation. (Actually, this is a subclass of \GeoIp2\Model\City)
  * 
  * @see https://github.com/maxmind/GeoIP2-php				API Usage
@@ -14,8 +17,9 @@
  *
  * @since 2.0.0
  * @since 2.4.0 New parameter $skipCache
+ * @since 2.5.0 Parameter $skipCache has been renamed to $options with 'skipCache' property
  */
-function geoip_detect2_get_info_from_ip($ip, $locales = null, $skipCache = false) { ... }
+function geoip_detect2_get_info_from_ip($ip, $locales = null, $options = array()) { ... }
 ```
 
 ```YellowTree\GeoipDetect\DataSources\City``` is a subclass of ```GeoIp2\Model\City``` and yes, for simplicity this object type is always used even if one of the country data sources is used. See the list of [[Record Properties]] that were added.
@@ -26,13 +30,15 @@ function geoip_detect2_get_info_from_ip($ip, $locales = null, $skipCache = false
  *
  * @param array(string)		$locales	List of locale codes to use in name property
  * 										from most preferred to least preferred. (Default: Site language, en)
- * @param boolean			$skipCache	TRUE: Do not use cache for this request.
+ * @param array				Property names with options.
+ * 		@param boolean $skipCache	TRUE: Do not use cache for this request. (Default: FALSE) 
  * @return YellowTree\GeoipDetect\DataSources\City	GeoInformation.
  *
  * @since 2.0.0
  * @since 2.4.0 New parameter $skipCache
+ * @since 2.5.0 Parameter $skipCache has been renamed to $options with 'skipCache' property
  */
-function geoip_detect2_get_info_from_current_ip($locales = null, $skipCache = false) { ... }
+function geoip_detect2_get_info_from_current_ip($locales = null, $options = array()) { ... }
 ```
 
 ```php
@@ -42,12 +48,15 @@ function geoip_detect2_get_info_from_current_ip($locales = null, $skipCache = fa
  * 
  * @param array(string)				List of locale codes to use in name property
  * 									from most preferred to least preferred. (Default: Site language, en)
- * 
+ * @param array				Property names with options.
+ * 		@param float 		$timeout		Total transaction timeout in seconds (Precision+HostIP.info API only) 
+ * 		@param float		$connectTimeout Initial connection timeout in seconds (Precision API only)
  * @return \YellowTree\GeoipDetect\DataSources\ReaderInterface 	The reader, ready to do its work. Don't forget to `close()` it afterwards. NULL if file not found (or other problems).
  * 
  * @since 2.0.0
+ * @since 2.5.0 new parameter $options
  */
-function geoip_detect2_get_reader($locales = null) { ... }
+function geoip_detect2_get_reader($locales = null, $options = array()) { ... }
 ```
 
 ```php
@@ -68,11 +77,14 @@ function geoip_detect2_get_current_source_description($source = null) { ... }
  * Sometimes we can only see an local IP adress (local development environment.)
  * In this case we need to ask an internet server which IP adress our internet connection has.
  * 
+ * @param boolean $unfiltered If true, do not check the options for an external adress. (Default: false)
  * @return string The detected IPv4 Adress. If none is found, '0.0.0.0' is returned instead.
  * 
  * @since 2.0.0
+ * @since 2.4.3 Reading option 'external_ip' first.
+ * @since 2.5.2 New param $unfiltered that can bypass the option.
  */
-function geoip_detect2_get_external_ip_adress() { ... }
+function geoip_detect2_get_external_ip_adress($unfiltered = false) { ... }
 ```
 
 This function is used automatically if the API sees an local IP adress (IPv4 or IPv6).
@@ -102,11 +114,14 @@ Examples:
 `[geoip_detect2 property="country" lang="fr,de"]` -> Allemagne<br />
 `[geoip_detect2 property="country.confidence" default="default value"]` -> default value
 
+`[geoip_detect2 property="country.isoCode" ip="8.8.8.8"]` -> US
+
 ```
 @param string $property		Property to read. Instead of '->', use '.'
 @param string $lang			Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be shown if value not set (optional)
-@param string $skipCache	if 'true': Do not cache value
+@param string $skipCache	if 'true': Do not cache value (optional)
+@param string $ip			IPv4 or v6 to look up. (optional. If not set, the current client IP is used.)
 ```
 
 ### Get a human-readable source description
