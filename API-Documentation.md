@@ -122,6 +122,8 @@ Examples:
 @param string $default 		Default Value that will be shown if value not set (optional)
 @param string $skipCache	if 'true': Do not cache value (optional)
 @param string $ip			IPv4 or v6 to look up. (optional. If not set, the current client IP is used.)
+
+@since 2.5.7 New attribute `ip`
 ```
 
 ### Get a human-readable source description
