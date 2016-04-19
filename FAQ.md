@@ -10,7 +10,26 @@ if ($userInfo->country->isoCode == 'de')
 
 To see which property names are supported, refer to the list of [[Record Properties]] or to the plugin's Lookup page.
 
-Or, add the plugin shortcode somewhere in the page or post content:
+## How can I show text only if the visitor is coming from Germany?
+
+There are no shortcodes for this. Instead, you should use CSS:
+
+```css
+.geoip { display: none !important; }
+.geoip-country-DE .geoip-show-DE { display: block !important; }
+```
+
+```html
+<div class="geoip geoip-show-DE">
+Shipping to Germany is especially cheap!
+</div>
+```
+
+You need to enable the option `Add a country-specific CSS class to the <body>-Tag.`
+
+## How can I add the current country name as text in my page?
+
+Or, add this plugin shortcode somewhere in the page or post content:
 
     Wie ist das Wetter in [geoip_detect2 property="country.name" lang="de" default="ihrem Land"] ?
 
