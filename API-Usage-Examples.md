@@ -28,4 +28,19 @@ if ($userInfo->country->isoCode == 'de')
 
 ## Complete Solutions
 
-Test if a country is part of the economic [Asia-Pacific (APAC)](https://en.wikipedia.org/wiki/Asia-Pacific).
+Add the city name to the hash of the URL
+
+```php
+add_action('wp_head', 'geoip_add_city_to_hash', 5);
+function geoip_add_city_to_hash(){
+	$userInfo = geoip_detect2_get_info_from_current_ip();
+	$city = $userInfo->city->name;
+	if ($city) {
+?>
+<script>
+window.location.hash = <?php echo json_encode('#' . $city) ?>;
+</script>
+<?php
+	}
+}
+```
