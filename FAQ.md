@@ -25,7 +25,7 @@ Shipping to Germany is especially cheap!
 </div>
 ```
 
-You need to enable the option `Add a country-specific CSS class to the <body>-Tag.`
+You need to enable the option `Add a country-specific CSS class to the <body>-Tag` to make this work.
 
 ## How can I add the current country name as text in my page?
 
