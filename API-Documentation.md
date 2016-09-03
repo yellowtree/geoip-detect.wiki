@@ -152,11 +152,20 @@ This will always be the IPv4 address.
 
 Examples:
 
-`[geoip_detect2_countries_select name="mycountry" lang="fr"]` -> A list of all country names in French, the visitor's country is preselected.<br/>
-`[geoip_detect2_countries_select id="id" class="class" name="mycountry" lang="fr"]` -> As above, with CSS id "#id" and class ".class"<br/>
-`[geoip_detect2_countries_select name="mycountry" include_blank="true"]` -> Country names are in the current site language. User can also choose '---' for no country at all.<br/>
-`[geoip_detect2_countries_select name="mycountry" selected="US"]` -> "United States" is preselected, there is no visitor IP detection going on here<br/>
-`[geoip_detect2_countries_select name="mycountry" default="US"]` -> Visitor's country is preselected, but in case the country is unknown, use "United States"<br/>
+`[geoip_detect2_countries_select name="mycountry" lang="fr"]`<br>
+A list of all country names in French, the visitor's country is preselected.
+
+`[geoip_detect2_countries_select id="id" class="class" name="mycountry" lang="fr"]`<br>
+As above, with CSS id "#id" and class ".class"
+
+`[geoip_detect2_countries_select name="mycountry" include_blank="true"]`<br>
+Country names are in the current site language. User can also choose '---' for no country at all.
+
+`[geoip_detect2_countries_select name="mycountry" selected="US"]`<br>
+"United States" is preselected, there is no visitor IP detection going on here
+
+`[geoip_detect2_countries_select name="mycountry" default="US"]`<br>
+Visitor's country is preselected, but in case the country is unknown, use "United States"
 
 ```
 @param string $name Name of the form element
