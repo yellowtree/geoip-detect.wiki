@@ -147,6 +147,25 @@ IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if t
 
 This will always be the IPv4 address.
 
+### Create a select input with all countries
+(since 2.6.0)
+
+Examples:
+`[geoip_detect2_countries_select name="mycountry" lang="fr"]` -> A list of all country names in French, the visitor's country is preselected.
+`[geoip_detect2_countries_select id="id" class="class" name="mycountry" lang="fr"]` -> As above, with CSS id "#id" and class ".class"
+`[geoip_detect2_countries_select name="mycountry" include_blank="true"] -> Country names are in the current site language. User can also choose '---' for no country at all.
+`[geoip_detect2_countries_select name="mycountry" selected="US"] -> "United States" is preselected, there is no visitor IP detection going on here
+`[geoip_detect2_countries_select name="mycountry" default="US"] -> Visitor's country is preselected, but in case the country is unknown, use "United States"
+
+```
+@param string $name Name of the form element
+@param string $id CSS Id of element
+@param string $class CSS Class of element
+@param string $lang Language(s) (optional. If not set, current site language is used.)
+@param string $selected Which country to select by default (2-letter ISO code.) (optional. If not set, the country will be detected by client ip.)
+@param string $default 		Default Value that will be used if country cannot be detected (optional)
+@param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
+```
 
 ### Where can I use these shortcodes?
 
@@ -156,8 +175,29 @@ It works in a post or page content, but not in a title. If you use it in your th
 
 Check the HTML to see error messages that are commented out (`<!-- ... -->`).
 
-## JS API
+## WP ContactForm7 Shortcodes
+
+These shortcodes you can use in forms created with [WP ContactForm7](http://wordpress.org/plugins/contact-form-7/):
+
+### Create a select input with all countries
 (since 2.6.0)
+
+`[geoip_detect2_countries mycountry id:id class:class lang:fr]` -> A list of all country names in French (with CSS id "#id" and class ".class"), the visitor's country is preselected.
+`[geoip_detect2_countries mycountry include_blank] -> Country names are in the current site language. User can also choose '---' for no country at all.
+`[geoip_detect2_countries mycountry "US"] -> "United States" is preselected, there is no visitor IP detection going on here
+`[geoip_detect2_countries mycountry default:US] -> Visitor's country is preselected, but in case the country is unknown, use "United States"
+
+```
+@param string $id CSS Id of element
+@param string $class CSS Class of element
+@param string $lang Language(s) (optional. If not set, current site language is used.)
+@param string $default 		Default Value that will be used if country cannot be detected (optional)
+@param string $include_blank If this value exists, a empty value will be prepended ('---', i.e. no country) (optional)
+```
+
+
+## JS API
+(in development, planned for 2.7.0)
 
 `/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
 
