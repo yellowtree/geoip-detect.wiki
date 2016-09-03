@@ -183,9 +183,9 @@ These shortcodes you can use in forms created with [WP ContactForm7](http://word
 (since 2.6.0)
 
 `[geoip_detect2_countries mycountry id:id class:class lang:fr]` -> A list of all country names in French (with CSS id "#id" and class ".class"), the visitor's country is preselected.
-`[geoip_detect2_countries mycountry include_blank] -> Country names are in the current site language. User can also choose '---' for no country at all.
-`[geoip_detect2_countries mycountry "US"] -> "United States" is preselected, there is no visitor IP detection going on here
-`[geoip_detect2_countries mycountry default:US] -> Visitor's country is preselected, but in case the country is unknown, use "United States"
+`[geoip_detect2_countries mycountry include_blank]` -> Country names are in the current site language. User can also choose '---' for no country at all.
+`[geoip_detect2_countries mycountry "US"]` -> "United States" is preselected, there is no visitor IP detection going on here
+`[geoip_detect2_countries mycountry default:US]` -> Visitor's country is preselected, but in case the country is unknown, use "United States"
 
 ```
 @param string $id CSS Id of element
