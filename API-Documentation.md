@@ -215,6 +215,17 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $include_blank If this value exists, a empty value will be prepended ('---', i.e. no country) (optional)
 ```
 
+### Insert the geoinfos of the user into the email text
+(since 2.6.0)
+
+Just use `[geoip_detect2_user_info]` in the email body. The result will me like this:
+
+```
+IP of the user: 88.64.140.3
+Country: Germany
+State or region: Hesse
+City: Eschborn
+```
 
 ## JS API
 (in development, planned for 2.7.0)
