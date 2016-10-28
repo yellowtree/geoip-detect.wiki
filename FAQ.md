@@ -26,6 +26,7 @@ Shipping to Germany is especially cheap!
 ```
 
 You need to enable the option `Add a country-specific CSS class to the <body>-Tag` to make this work.
+See [API Usage Examples#CSS-Use] for a more elaborate example.
 
 ## How can I add the current country name as text in my page?
 
