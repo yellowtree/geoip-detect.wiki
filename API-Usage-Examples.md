@@ -12,6 +12,8 @@ if ($userInfo->country->isoCode == 'de')
 
 Hide/Show text only if visitor from Germany:
 
+In your CSS file:
+
 ```css
 .geoip { display: none !important; }
 .geoip-country-UK .geoip-show-UK { display: block !important; }
@@ -21,6 +23,8 @@ Hide/Show text only if visitor from Germany:
 .geoip-country-UK .geoip-hide-UK { display: none !important; }
 .geoip-country-DE .geoip-hide-DE { display: none !important; }
 ```
+
+In your HTML (e.g. in the post content, when switching the editor to the HTML mode):
 
 ```html
 <div class="geoip geoip-show-DE">
