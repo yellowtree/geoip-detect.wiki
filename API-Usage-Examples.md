@@ -1,4 +1,4 @@
-_(Feel free to add your own.)_
+_(Feel free to add your own examples on this page.)_
 
 ## Basic Use
 
