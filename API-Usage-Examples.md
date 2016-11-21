@@ -56,7 +56,7 @@ You need to enable the option `Add a country-specific CSS class to the <body>-Ta
 
 ## Complete Solutions
 
-Add the city name to the hash of the URL
+### Add the city name to the hash of the URL
 
 ```php
 add_action('wp_head', 'geoip_add_city_to_hash', 5);
@@ -72,3 +72,15 @@ window.location.hash = <?php echo json_encode('#' . $city) ?>;
 	}
 }
 ```
+
+### Use Maxmind Precise only for customers in Germany.
+(Since 2.7.0)
+
+```php
+$record = geoip_detect2_get_info_from_current_ip();
+if ($record->country->isoCode == 'DE') {
+	$record = geoip_detect2_get_info_from_current_ip(null, array('source' => 'precise'));
+}
+```
+
+For this to work, you need to first activate the precise datasource, enter the credentials. Then activate 'Maxmind automatic update' (or any other source) to use as default source.
