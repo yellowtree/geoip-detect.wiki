@@ -73,6 +73,51 @@ window.location.hash = <?php echo json_encode('#' . $city) ?>;
 }
 ```
 
+### Calculate distance from a known location
+
+```php
+/**
+ * Calculates the great-circle distance between two points, with
+ * the Haversine formula. 
+ * @param float $latitudeFrom Latitude of start point in [deg decimal]
+ * @param float $longitudeFrom Longitude of start point in [deg decimal]
+ * @param float $latitudeTo Latitude of target point in [deg decimal]
+ * @param float $longitudeTo Longitude of target point in [deg decimal]
+ * @param float $earthRadius Mean earth radius in [km]
+ * @return float Distance between points in [km] (same as earthRadius)
+ * @see https://stackoverflow.com/a/10054282
+ */
+function haversineGreatCircleDistance(
+  $latitudeFrom, $longitudeFrom, $latitudeTo, $longitudeTo, $earthRadius = 6371)
+{
+  // convert from degrees to radians
+  $latFrom = deg2rad($latitudeFrom);
+  $lonFrom = deg2rad($longitudeFrom);
+  $latTo = deg2rad($latitudeTo);
+  $lonTo = deg2rad($longitudeTo);
+
+  $latDelta = $latTo - $latFrom;
+  $lonDelta = $lonTo - $lonFrom;
+
+  $angle = 2 * asin(sqrt(pow(sin($latDelta / 2), 2) +
+    cos($latFrom) * cos($latTo) * pow(sin($lonDelta / 2), 2)));
+  return $angle * $earthRadius;
+}
+
+// Los Angeles
+$location['lat'] = 37.6293;
+$location['lon'] = -122.1163;
+
+$myLocation = $location; // Change if default Location should be something else
+$record = geoip_detect2_get_info_from_current_ip();
+if ($record->location->longitude) {
+  $myLocation['lon'] = $record->location->longitude;
+  $myLocation['lat'] = $record->location->latitude;  
+}
+
+$distance = haversineGreatCircleDistance($location['lat'], $location['lon'], $myLocation['lat'], $myLocation['lon']); // Returns distance in km. If you need a different unit, change the $earthRadius
+```
+
 ### Use Maxmind Precise only for customers in Germany.
 (Since 2.7.0)
 
