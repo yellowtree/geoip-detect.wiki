@@ -4,7 +4,7 @@ _(Feel free to add your own examples on this page.)_
 
 ```php
 $userInfo = geoip_detect2_get_info_from_current_ip();
-if ($userInfo->country->isoCode == 'de')
+if ($userInfo->country->isoCode == 'DE')
     echo 'Hallo! Schön dass Sie hier sind!';
 ```
 
@@ -86,20 +86,23 @@ function geoip_redirect(){
 	if (!is_home())
 		return;
 
+	if (!function_exists('geoip_detect2_get_info_from_current_ip'))
+		return;
+
 	$userInfo = geoip_detect2_get_info_from_current_ip();
 	$countryCode = $userInfo->country->isoCode;
-	switch ($countryCode) {
-		case 'de':
+	switch (strtolow$countryCode) {
+		case 'DE':
 			$url = '/germany';
 			break;
-		case 'us':
+		case 'US':
 			$url = '/usa';
 			break;
 		default:
 			$url = '';
 	}
 	if ($url) {
-		wp_redirect($url);
+		wp_redirect(get_site_url(null, $url));
 		exit;
 	}
 }
