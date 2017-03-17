@@ -73,6 +73,38 @@ window.location.hash = <?php echo json_encode('#' . $city) ?>;
 }
 ```
 
+### Redirect depending on country
+
+```php
+add_action('template_redirect', 'geoip_redirect', 5);
+function geoip_redirect(){
+	if (is_admin())
+		return;
+
+	// This condition prevents a redirect loop:
+	// Redirect only if the home page is called. Change this condition to the specific page or URL you need.
+	if (!is_home())
+		return;
+
+	$userInfo = geoip_detect2_get_info_from_current_ip();
+	$countryCode = $userInfo->country->isoCode;
+	switch ($countryCode) {
+		case 'de':
+			$url = '/germany';
+			break;
+		case 'us':
+			$url = '/usa';
+			break;
+		default:
+			$url = '';
+	}
+	if ($url) {
+		wp_redirect($url);
+		exit;
+	}
+}
+```
+
 ### Calculate distance from a known location
 
 ```php
