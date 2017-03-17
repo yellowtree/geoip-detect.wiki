@@ -91,7 +91,7 @@ function geoip_redirect(){
 
 	$userInfo = geoip_detect2_get_info_from_current_ip();
 	$countryCode = $userInfo->country->isoCode;
-	switch (strtolow$countryCode) {
+	switch ($countryCode) {
 		case 'DE':
 			$url = '/germany';
 			break;
@@ -105,7 +105,7 @@ function geoip_redirect(){
 		wp_redirect(get_site_url(null, $url));
 		exit;
 	}
-}
+
 ```
 
 ### Calculate distance from a known location
