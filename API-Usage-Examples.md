@@ -105,7 +105,7 @@ function geoip_redirect(){
 		wp_redirect(get_site_url(null, $url));
 		exit;
 	}
-
+}
 ```
 
 ### Calculate distance from a known location
