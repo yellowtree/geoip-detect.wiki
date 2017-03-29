@@ -80,9 +80,9 @@ https://wiki.creativecommons.org/FAQ#Do_I_always_have_to_attribute_the_creator_o
 Link to the official Licence information:
 http://dev.maxmind.com/geoip/geoip2/geolite2/
 
-## Does this plugin work in a MultiSite-Network environment?
+## Does this plugin work in a WordPress MultiSite-Network environment?
 
-Maybe. I haven't tested it.
+<strike>Maybe. I haven't tested it.</strike> Yes, there are no issues with WordPress multisite.
 
 ## What you mean by "This plugin is charity-ware"?
 
