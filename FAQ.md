@@ -40,12 +40,12 @@ For more information, check the [[API Documentation]] and [[API Usage Examples]]
 
 Each source has its advantages and disadvantages:
 
-                                          |    Cost   |  Precision | Performance
-------------------------------------------|:---------:|:----------:|:---------:
-HostIP.info                               |   Free    |  Low       | Low (Web-API) 
-Maxmind GeoIP2 Lite City/Country database |   Free    | Medium     | High (File)
-Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File)
-Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API)
+|                                          |    Cost   |  Precision | Performance |
+| ----------------------------------------- | :-------: | :--------: | :---------: |
+| HostIP.info                               |   Free    |  Low       | Low (Web-API) | 
+| Maxmind GeoIP2 Lite City/Country database |   Free    | Medium     | High (File) |
+| Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) |
+| Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) |
 
 * If you choose "automatic", this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option. However, beware that the Lite database is not licensed GPL, but Creative Commons ShareAlike-Attribution (see FAQ below).
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
@@ -82,7 +82,7 @@ http://dev.maxmind.com/geoip/geoip2/geolite2/
 
 ## Does this plugin work in a WordPress MultiSite-Network environment?
 
-<strike>Maybe. I haven't tested it.</strike> Yes, there are no issues with WordPress multisite.
+There seem to be no issues with WordPress multisite, but it is not officially supported.
 
 ## What you mean by "This plugin is charity-ware"?
 
