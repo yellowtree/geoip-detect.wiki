@@ -164,3 +164,24 @@ if ($record->country->isoCode == 'DE') {
 ```
 
 For this to work, you need to first activate the precise datasource, enter the credentials. Then activate 'Maxmind automatic update' (or any other source) to use as default source.
+
+### Get Country Information from GeoNames database instead of Maxmind lookup
+(Since 2.6.0)
+
+The plugin contains the geonames database that is also included in the Maxmind mmdb-Files.
+In this way, you can look up the translated names of a country and its continent by using this function:
+
+```php
+<?php
+/**
+ * Get the information from GeoNames Database
+ * @param string $iso_code 2-letter ISO code of country
+ * @return array Information about country and its continent,
+ *               in the same format as the geoIP records but as array instead of object.
+ */
+function get_info_from_country($iso_code) {
+	$countryInfo = new \YellowTree\GeoipDetect\Geonames\CountryInformation;
+	$data = $countryInfo->getInformationAboutCountry($iso_code);
+	return $data;
+}
+```
