@@ -30,7 +30,7 @@ See [API Usage Examples#css-use] for a more elaborate example.
 
 ## How can I add the current country name as text in my page?
 
-Or, add this plugin shortcode somewhere in the page or post content:
+Add this plugin shortcode somewhere in the page or post content:
 
     Wie ist das Wetter in [geoip_detect2 property="country.name" lang="de" default="ihrem Land"] ?
 
