@@ -8,6 +8,7 @@ $record->isEmpty
 (since 2.0.0)
 TRUE if the record does not contain any data. This can happen because not every IP has related information.
 
+<br>
 
 ```php
 $record->extra->cached
@@ -16,12 +17,15 @@ $record->extra->cached
 0 if not cached.
 A unix timestamp if cached (contains the time when it was cached)
 
+<br>
 
 ```php
 $record->extra->source
 ```
 (since 2.4.0)
 Source that this record is coming from.
+
+<br>
 
 ```php
 $record->extra->error
