@@ -235,7 +235,7 @@ City: Eschborn
 ```
 
 ## JS API
-(in development, planned for 2.8.0)
+(in [development](https://github.com/yellowtree/wp-geoip-detect/pull/46), not working yet)
 
 `/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
 
