@@ -187,6 +187,8 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 ### Show or hide content depending on the location
 (since 2.9.0)
 
+`geoip_detect2_show_if` does exactly the contrary of `geoip_detect2_hide_if` - so use the name that feels more natural to your use case.
+
 - All conditions are combined with AND.
 - All conditions can take various possible values (OR) seperated by comma (,)
 - All conditions can be given as Iso-Code, full name or GeonamesId
@@ -213,8 +215,7 @@ Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivi
 
 Custom attribute name: `property` and `property_value` (or exclusive: `not_property_value`)
 
-`geoip_detect2_show_if` does exactly the contrary of `geoip_detect2_hide_if` - so use the name that feels more natural to your use case.
-
+The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
 
 ### Where can I use these shortcodes?
 
