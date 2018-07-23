@@ -184,6 +184,38 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
 ```
 
+### Show or hide content depending on the location
+(since 2.9.0)
+
+- All conditions are combined with AND.
+- All conditions can take various possible values (OR) seperated by comma (,)
+- All conditions can be given as Iso-Code, full name or GeonamesId
+- WARNING: These shortcodes cannot be nested. (You cannot nest shortcodes of the same name in Wordpress.) Instead, split it into several shortcode blocks or combine the conditions in one shortcode.
+- WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris".
+
+Examples:
+
+`[geoip_detect2_show_if country="US"]TEXT[/geoip_detect2_show_if]`
+TEXT will be shown if the user is in the US.
+
+`[geoip_detect2_show_if country="US" state="Texas"]TEXT[/geoip_detect2_show_if]`
+TEXT will be shown if the user is in the state of Texas, US. 
+
+`[geoip_detect2_hide_if lang="en" country="France" not_city="Paris, Lyon"]TEXT[/geoip_detect2_show_if]`
+TEXT will be hidden if the user is in France, except if he lives in Paris or Lyon. Use the english country/city name for the comparison.
+
+`[geoip_detect2_show_if property="location.timeZone" property_value="Europe/Berlin"]TEXT[/geoip_detect2_show_if]`
+TEXT will be shown if the user is living in the Timezone Europe/Berlin. `property` can take any property name.
+
+Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
+
+Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivision`/`not_region`/`not_state` (those are aliased, choose any), `not_city`
+
+Custom attribute name: `property` and `property_value` (or exclusive: `not_property_value`)
+
+`geoip_detect2_show_if` does exactly the contrary of `geoip_detect2_hide_if` - so use the name that feels more natural to your use case.
+
+
 ### Where can I use these shortcodes?
 
 It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).
