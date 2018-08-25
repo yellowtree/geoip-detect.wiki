@@ -3,9 +3,14 @@ _(Feel free to add your own examples on this page.)_
 ## Basic Use
 
 ```php
-$userInfo = geoip_detect2_get_info_from_current_ip();
-if ($userInfo->country->isoCode == 'DE')
-    echo 'Hallo! Schön dass Sie hier sind!';
+if (function_exists('geoip_detect2_get_info_from_current_ip')) {
+	$userInfo = geoip_detect2_get_info_from_current_ip();
+	if ($userInfo->country->isoCode == 'DE') {
+		echo 'Hallo! Schön dass Sie hier sind!';
+	{
+} else {
+	echo '<!-- Warning: The plugin GeoIP Detection is not active. -->';
+}
 ```
 
 ## CSS Use
@@ -61,6 +66,9 @@ You need to enable the option `Add a country-specific CSS class to the <body>-Ta
 ```php
 add_action('wp_head', 'geoip_add_city_to_hash', 5);
 function geoip_add_city_to_hash(){
+	if (!function_exists('geoip_detect2_get_info_from_current_ip'))
+		return;
+
 	$userInfo = geoip_detect2_get_info_from_current_ip();
 	$city = $userInfo->city->name;
 	if ($city) {
@@ -78,7 +86,7 @@ window.location.hash = <?php echo json_encode('#' . $city) ?>;
 ```php
 add_action('template_redirect', 'geoip_redirect', 5);
 function geoip_redirect(){
-	if (is_admin())
+	if (is_admin() || !function_exists('geoip_detect2_get_info_from_current_ip'))
 		return;
 
 	// This condition prevents a redirect loop:
@@ -157,9 +165,13 @@ $distance = haversineGreatCircleDistance($location['lat'], $location['lon'], $my
 (Since 2.7.0)
 
 ```php
-$record = geoip_detect2_get_info_from_current_ip();
-if ($record->country->isoCode == 'DE') {
-	$record = geoip_detect2_get_info_from_current_ip(null, array('source' => 'precise'));
+if (function_exists('geoip_detect2_get_info_from_current_ip')) {
+	$record = geoip_detect2_get_info_from_current_ip();
+	if ($record->country->isoCode == 'DE') {
+		$record = geoip_detect2_get_info_from_current_ip(null, array('source' => 'precise'));
+	}
+} else {
+	echo '<!-- Warning: The plugin GeoIP Detection is not active. -->';
 }
 ```
 
@@ -180,6 +192,9 @@ In this way, you can look up the translated names of a country and its continent
  *               in the same format as the geoIP records but as array instead of object.
  */
 function get_info_from_country($iso_code) {
+	if (!function_exists('geoip_detect2_get_info_from_current_ip'))
+		return array();
+
 	$countryInfo = new \YellowTree\GeoipDetect\Geonames\CountryInformation;
 	$data = $countryInfo->getInformationAboutCountry($iso_code);
 	return $data;
