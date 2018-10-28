@@ -200,3 +200,27 @@ function get_info_from_country($iso_code) {
 	return $data;
 }
 ```
+
+### Enrich the country select box with select2
+
+[Select2](https://select2.org/) is useful for the country select box as it contains so many entries. Here is what you need to add to your theme's `function.php` (thanks [KoolPal](https://wordpress.org/support/topic/select2-for-geoip_detect2_shortcode_country_select_wpcf7/)):
+
+```php
+function geoip_detect_enqueue_select2_jquery() {
+    wp_enqueue_style( 'select2css', 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css' );
+    wp_enqueue_script( 'select2', 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js', array( 'jquery' ) );
+}
+add_action( 'wp_enqueue_scripts', 'geoip_detect_enqueue_select2_jquery' );
+
+function geoip_detect_init_select2_jquery() {
+?>
+<script>
+jQuery(document).ready(function($){
+    $('.wpcf7-geoip_detect2_countries, .geoip_detect2_countries').select2();
+});
+</script>
+<?php
+add_action('wp_footer', 'geoip_detect_init_select2_jquery');
+```
+(Of course you can save the files into your theme folder and change the urls accordingly, and you should update the versions if needed.)
+
