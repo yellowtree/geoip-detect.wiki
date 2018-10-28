@@ -184,7 +184,6 @@ The plugin contains the geonames database that is also included in the Maxmind m
 In this way, you can look up the translated names of a country and its continent by using this function:
 
 ```php
-<?php
 /**
  * Get the information from GeoNames Database
  * @param string $iso_code 2-letter ISO code of country
