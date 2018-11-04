@@ -269,7 +269,7 @@ City: Eschborn
 Data from: GeoLite2 City database
 ```
 
-If you want to customize the labels or formatting ... use this text as starting point which would have given the same result as above (since 2.9.1):
+If you want to customize the labels or formatting ... use this text in the email body as starting point (since 2.9.1):
 
 ```
 IP of the user: [geoip_detect2_get_client_ip]
@@ -279,6 +279,9 @@ City: [geoip_detect2_property_city]
 
 Data from: [geoip_detect2_get_current_source_description]
 ```
+
+Result: same as above.
+
 
 ## JS API
 (in [development](https://github.com/yellowtree/wp-geoip-detect/pull/46), not working yet)
