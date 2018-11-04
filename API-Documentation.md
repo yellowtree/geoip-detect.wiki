@@ -265,6 +265,19 @@ IP of the user: 88.64.140.3
 Country: Germany
 State or region: Hesse
 City: Eschborn
+
+Data from: GeoLite2 City database
+```
+
+If you want to customize the labels or formatting ... use this text as starting point which would have given the same result as above (since 2.9.1):
+
+```
+IP of the user: [geoip_detect2_get_client_ip]
+Country: [geoip_detect2_property_country]
+State or region: [geoip_detect2_property_region]
+City: [geoip_detect2_property_city]
+
+Data from: [geoip_detect2_get_current_source_description]
 ```
 
 ## JS API
