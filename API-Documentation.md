@@ -203,10 +203,10 @@ TEXT will be shown if the user is in the US.
 `[geoip_detect2_show_if country="US" state="Texas"]TEXT[/geoip_detect2_show_if]`
 TEXT will be shown if the user is in the state of Texas, US. 
 
-`[geoip_detect2_hide_if lang="en" country="France" not_city="Paris, Lyon"]TEXT[/geoip_detect2_show_if]`
+`[geoip_detect2_hide_if lang="en" country="France" not_city="Paris, Lyon"]TEXT[/geoip_detect2_hide_if]`
 TEXT will be hidden if the user is in France, except if he lives in Paris or Lyon. Use the english country/city name for the comparison.
 
-`[geoip_detect2_show_if property="location.timeZone" property_value="Europe/Berlin"]TEXT[/geoip_detect2_show_if]`
+`[geoip_detect2_show_if property="location.timeZone" property_value="Europe/Berlin"]TEXT[/geoip_detect2_hide_if]`
 TEXT will be shown if the user is living in the Timezone Europe/Berlin. `property` can take any property name.
 
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
