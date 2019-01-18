@@ -193,13 +193,14 @@ Generating a <input />-field that has a geoip value as default
 Property can be: continent, country, city, postal.code or any other property understood by `geoip_detect2_get_info_from_ip`
 
 Examples:
-`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class"]`
+
+`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class"]`<br>
 A text input that has the detetected city as default (with CSS id "#id" and class ".class")
-`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class" default="Paris"]`
+
+`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class" default="Paris"]`<br>
 As above, but in case the city is unknown, use "Paris"
 
 ```
-$attr is an array that can have these properties:
 @param string $property Maxmind property string (e.g. "city" or "postal.code")
 @param string $name Name of the form element
 @param bool   $required If the field is required or not
@@ -210,6 +211,7 @@ $attr is an array that can have these properties:
 @param bool 	 $skip_cache
 @param string $ip
 @param string $placeholder
+```
 
 ### Show or hide content depending on the location
 (since 2.9.0)
@@ -297,10 +299,10 @@ Property can be: continent, country, city, postal.code or any other property und
 
 Examples:
 
-`[geoip_detect2_text_input property:city lang:fr id:id class:class]`
+`[geoip_detect2_text_input property:city lang:fr id:id class:class]`<br>
 A text input that has the detetected city as default (with CSS id "#id" and class ".class")
 
-`[geoip_detect2_text_input property:city lang:fr id:id class:class default:Paris]`
+`[geoip_detect2_text_input property:city lang:fr id:id class:class default:Paris]`<br>
 As above, but in case the city is unknown, use "United States"
 
 
