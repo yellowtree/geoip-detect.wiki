@@ -184,6 +184,33 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
 ```
 
+
+### Create a text input with a geoip value prefilled
+(since 2.10.0)
+
+Generating a <input />-field that has a geoip value as default
+
+Property can be: continent, country, city, postal.code or any other property understood by `geoip_detect2_get_info_from_ip`
+
+Examples:
+`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class"]`
+A text input that has the detetected city as default (with CSS id "#id" and class ".class")
+`[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class" default="Paris"]`
+As above, but in case the city is unknown, use "Paris"
+
+```
+$attr is an array that can have these properties:
+@param string $property Maxmind property string (e.g. "city" or "postal.code")
+@param string $name Name of the form element
+@param bool   $required If the field is required or not
+@param string $id CSS Id of element
+@param string $class CSS Class of element
+@param string $lang Language(s) (optional. If not set, current site language is used.)
+@param string $default 		Default Value that will be used if country cannot be detected (optional)
+@param bool 	 $skip_cache
+@param string $ip
+@param string $placeholder
+
 ### Show or hide content depending on the location
 (since 2.9.0)
 
@@ -262,6 +289,22 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param string $include_blank If this value exists, a empty value will be prepended ('---', i.e. no country) (optional)
 ```
+
+### Create a text input that is prefilled with a geodetected property
+(since 2.10.0)
+
+Property can be: continent, country, city, postal.code or any other property understood by `geoip_detect2_get_info_from_ip`
+
+Examples:
+
+`[geoip_detect2_text_input property:city lang:fr id:id class:class]`
+A text input that has the detetected city as default (with CSS id "#id" and class ".class")
+
+`[geoip_detect2_text_input property:city lang:fr id:id class:class default:Paris]`
+As above, but in case the city is unknown, use "United States"
+
+
+
 
 ### Insert the geoinfos of the user into the email text
 (since 2.6.0)
