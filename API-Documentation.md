@@ -303,7 +303,7 @@ Examples:
 A text input that has the detetected city as default (with CSS id "#id" and class ".class")
 
 `[geoip_detect2_text_input property:city lang:fr id:id class:class default:Paris]`<br>
-As above, but in case the city is unknown, use "United States"
+As above, but in case the city is unknown, use "Paris"
 
 
 
