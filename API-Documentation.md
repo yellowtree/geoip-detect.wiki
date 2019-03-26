@@ -337,13 +337,14 @@ Result: same as above.
 
 
 ## JS API
-(in [development](https://github.com/yellowtree/wp-geoip-detect/pull/46), not working yet)
+(in [development](https://github.com/yellowtree/wp-geoip-detect/pull/57), not working yet)
 
-`/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
+`/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en&options[skipCache]`
 
-The function `geoip_detect2_get_info_from_current_ip($locales = null)` can be called via JS, if the option "Enable JS API" is checked.
+The function `geoip_detect2_get_info_from_current_ip($locales = null, $options = array())` can be called via JS, if the option "Enable JS API" is checked.
 
 The locales parameter is optional (default: current site language or english, as above).
+The options cannot be changed via AJAX parameters for security reasons, however you can use the wordpress filter `geoip_detect2_ajax_options` for this.
 
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
