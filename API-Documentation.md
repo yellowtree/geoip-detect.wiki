@@ -339,7 +339,7 @@ Result: same as above.
 ## JS API
 (in [development](https://github.com/yellowtree/wp-geoip-detect/pull/59), not working yet)
 
-`/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en&options[skipCache]`
+`/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
 
 The function `geoip_detect2_get_info_from_current_ip($locales = null, $options = array())` can be called via JS, if the option "Enable JS API" is checked.
 
