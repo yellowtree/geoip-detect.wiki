@@ -1,5 +1,6 @@
 (in [development](https://github.com/yellowtree/wp-geoip-detect/pull/59), not working yet)
-(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update geoip-detect-ajax_beta to `1`. Read on to understand the caveats.)
+
+(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the caveats.)
 
 `/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
 
