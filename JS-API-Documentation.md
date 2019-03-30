@@ -50,12 +50,20 @@ wp_enqueue_script('geoip-detect-js');
 
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
-    $('.geo-continent').text(record.get('country')); // If no locales are given, use the website language
-    $('.geo-continent').text(record.get('country', 'Weird: no country detected.')); // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
-    $('.geo-country').text(record.getWithLocales('country', ['de'])); // Return the German name of the country, if not available, use English
-    $('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.')); // Try German first, then french, then english
+    // If no locales are given, use the website language
+    $('.geo-continent').text(record.get('country')); 
 
-    $('.geo-city-id').text(record.get('city.geoname_id')); // The same property names can be used as in the shortcode syntax
+    // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
+    $('.geo-continent').text(record.get('country', 'Weird: no country detected.'));
+    
+    // Return the German name of the country, if not available, use English
+    $('.geo-country').text(record.getWithLocales('country', ['de']));
+    
+    // Try German first, then french, then english
+    $('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.'));
+    
+    // The same property names can be used as in the shortcode syntax 
+    $('.geo-city-id').text(record.get('city.geoname_id'));
 
   }).catch(function(record) {
     // Geodata could not be detected.
