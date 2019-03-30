@@ -1,42 +1,76 @@
 (in [development](https://github.com/yellowtree/wp-geoip-detect/pull/59), not working yet)
 
-(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the caveats.)
+(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the 
+caveats.)
+
+If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
+
+# JSON Endpoint
 
 `/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
 
 The function `geoip_detect2_get_info_from_current_ip($locales = null, $options = array())` can be called via JS and returns the JSON data. This only works if the option "Enable JS API" is checked. 
 
-The locales parameter is optional (default: current site language or english, as above).
-The options cannot be changed via AJAX parameters for security reasons, however you can use the wordpress filter `geoip_detect2_ajax_options` for this.
+## HTTP Response Codes
 
-If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
+| Code | Meaning                               |
+|------|---------------------------------------|
+| 200  | OK                                    |
+| 500  | Lookup Error (e.g. file is corrupted) |
+| 412  | AJAX Setup Error                      |
 
-**Caveats:**
+## JSON Response object
 
-* It is not possible to prevent securely that no other website is using this JSON Endpoint. That's why it is discouraged to use it for paid APIs like Maxmind Precision.
-* In order to improve this situation a little bit, the AJAX call tests the referer. If the referer domain is not the same domain as the wordpress `site_url()`, then the AJAX call will be rejected. (However, Referers may be forged easily.) If you are using other domains as source, add them to the filter `geoip_detect2_ajax_allowed_domains`.
-* Also, this API only works with the detected client ip, not an IP given by param. (But still, client IPs can be forged - it's hard to do but possible.)
-* If you need to change the options such as `skipCache`, set them in the filter `geoip_detect2_ajax_options`.
-
-This is how you'd write it in jQuery:
-(**BETA WARNING:** This API might change. Watch the changelog.) 
+The result from the datasource. See [[Record Properties]] for all available properties. No property name is guaranteed to exist:
 
 ```js
-// Example usage
+var city = record.city && record.city.names && record.city.names.en;
+var error = record.extra && record.extra.error;
+```
+
+## Caveats:
+
+* It is not possible to prevent securely that no other website is using this JSON Endpoint. That's why it is discouraged to use it for paid APIs like Maxmind Precision.
+* In order to improve this situation a little bit, the AJAX call tests the referer. If the referer domain is not the same domain as the wordpress `site_url()`, then the AJAX call will be rejected. (However, Referers may be forged easily.) If you are using other domains as source, add them to the wordpress filter `geoip_detect2_ajax_allowed_domains`.
+* Also, this API only works with the detected client ip, not an IP given by param. (But still, client IPs can be forged - it's hard to do but possible.)
+* If you need to change the options such as `skipCache`, set them in the wordpress filter `geoip_detect2_ajax_options`.
+
+# Frontend JS (helper functions)
+
+(**BETA WARNING:** This API might change. Watch the changelog.) 
+
+This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or, if you only need this JS on some sites, enqueue the JS file manually:
+
+```php
+wp_enqueue_script('geoip-detect-js');
+```
+
+```js
+// Example to show JS usage
 
 jQuery(document).ready(function($) {
-	geoip_detect_ajax_promise('de, en')
-	.done(function(data) {
-		// Ok case
-		$('.site-description').text(geoip_get_property_value(data, 'country.name'));
-	}).fail(function(data) {
-		// Error case
-		console.log('Error: ' + data.error);
+	geoip_detect.get_info().then(function(record) {
+		$('.geo-continent').text(record.get('country')); // If no locales are given, use the website language
+		$('.geo-continent').text(record.get('country', 'Weird: no country detected.')); // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
+		$('.geo-country').text(record.getWithLocales('country', ['de'])); // Return the German name of the country, if not available, use English
+		$('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.')); // Try German first, then french, then english
+
+		$('.geo-city-id').text(record.get('city.geoname_id')); // The same property names can be used as in the shortcode syntax
+
+	}).catch(function(record) {
+		// Geodata could not be detected.
+		console.error('WARNING Geodata Error:' + record.getMessage() );
+
+		// However, some properties could still be filled:
+		$('.geo-ip').text(record.get('traits.ip_address'));
 	});
+
+	// This will return the same JS promise as above, so that this will not result in a second AJAX request.
+	geoip_detect.get_info().then(function(record) {
+		$('.geo-continent').text(record.get('country'));
+	}); 
+
 });
 ```
 
-Result:
-```
 
-```
