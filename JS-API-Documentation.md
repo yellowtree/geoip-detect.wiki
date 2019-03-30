@@ -25,6 +25,7 @@ The result from the datasource. See [[Record Properties]] for all available prop
 
 ```js
 var city = record.city && record.city.names && record.city.names.en;
+var ip = record.traits && record.traits.ip_address;
 var error = record.extra && record.extra.error;
 ```
 
