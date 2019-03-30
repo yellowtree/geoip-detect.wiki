@@ -6,7 +6,7 @@ If the cached HTML is geo-independent, yet it should be customized depending on 
 
 # JSON Endpoint
 
-`GET https://example.com/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip`
+GET `https://example.com/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip`
 
 The function `geoip_detect2_get_info_from_current_ip()` can be called via JS and returns the JSON data. This only works if the option "Enable JS API" is checked. 
 
@@ -14,7 +14,7 @@ The function `geoip_detect2_get_info_from_current_ip()` can be called via JS and
 
 | Code | Meaning                               |
 |------|---------------------------------------|
-| 200  | OK                                    |
+| 200  | OK (but properties might be empty)    |
 | 500  | Lookup Error (e.g. file is corrupted) |
 | 412  | AJAX Setup Error                      |
 
@@ -49,26 +49,26 @@ wp_enqueue_script('geoip-detect-js');
 // Example to show JS usage
 
 jQuery(document).ready(function($) {
-	geoip_detect.get_info().then(function(record) {
-		$('.geo-continent').text(record.get('country')); // If no locales are given, use the website language
-		$('.geo-continent').text(record.get('country', 'Weird: no country detected.')); // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
-		$('.geo-country').text(record.getWithLocales('country', ['de'])); // Return the German name of the country, if not available, use English
-		$('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.')); // Try German first, then french, then english
+  geoip_detect.get_info().then(function(record) {
+    $('.geo-continent').text(record.get('country')); // If no locales are given, use the website language
+    $('.geo-continent').text(record.get('country', 'Weird: no country detected.')); // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
+    $('.geo-country').text(record.getWithLocales('country', ['de'])); // Return the German name of the country, if not available, use English
+    $('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.')); // Try German first, then french, then english
 
-		$('.geo-city-id').text(record.get('city.geoname_id')); // The same property names can be used as in the shortcode syntax
+    $('.geo-city-id').text(record.get('city.geoname_id')); // The same property names can be used as in the shortcode syntax
 
-	}).catch(function(record) {
-		// Geodata could not be detected.
-		console.error('WARNING Geodata Error:' + record.getMessage() );
+  }).catch(function(record) {
+    // Geodata could not be detected.
+    console.error('WARNING Geodata Error:' + record.getMessage() );
 
-		// However, some properties could still be filled:
-		$('.geo-ip').text(record.get('traits.ip_address'));
-	});
+    // However, some properties could still be filled:
+    $('.geo-ip').text(record.get('traits.ip_address'));
+  });
 
-	// This will return the same JS promise as above, so that this will not result in a second AJAX request.
-	geoip_detect.get_info().then(function(record) {
-		$('.geo-continent').text(record.get('country'));
-	}); 
+  // This will return the same JS promise as above, so that this will not result in a second AJAX request.
+  geoip_detect.get_info().then(function(record) {
+    $('.geo-continent').text(record.get('country'));
+  }); 
 
 });
 ```
