@@ -51,16 +51,19 @@ wp_enqueue_script('geoip-detect-js');
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
     // If no locales are given, use the website language
-    $('.geo-continent').text(record.get('country')); 
+    $('.geo-continent').text(record.get('continent')); 
 
     // Second parameter is the default value if the property value is empty or non-existent. For example, the IP might be from a satellite connection.
-    $('.geo-continent').text(record.get('country', 'Weird: no country detected.'));
+    $('.geo-continent').text(record.get('continent', 'Weird: no country detected.'));
     
     // Return the German name of the country, if not available, use English
     $('.geo-country').text(record.getWithLocales('country', ['de']));
     
-    // Try German first, then french, then english
-    $('.geo-city').text(record.getWithLocales('city', ['de', 'fr', 'en'], 'No city detected.'));
+    // Return the German name of the country, if not available, show "default text"
+    $('.geo-country-de').text(record.get('country.names.de', 'default text'));
+    
+    // Try German first, then french, then english. The pseudo-property "name" is also supported ('city' would result in the same return value).
+    $('.geo-city').text(record.getWithLocales('city.name', ['de', 'fr', 'en'], 'No city detected.'));
     
     // The same property names can be used as in the shortcode syntax 
     $('.geo-city-id').text(record.get('city.geoname_id'));
