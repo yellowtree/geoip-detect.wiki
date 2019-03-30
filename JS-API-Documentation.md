@@ -7,9 +7,9 @@ If the cached HTML is geo-independent, yet it should be customized depending on 
 
 # JSON Endpoint
 
-`/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip&locales=de,en`
+`GET https://example.com/wp-admin/admin-ajax.php?action=geoip_detect2_get_info_from_current_ip`
 
-The function `geoip_detect2_get_info_from_current_ip($locales = null, $options = array())` can be called via JS and returns the JSON data. This only works if the option "Enable JS API" is checked. 
+The function `geoip_detect2_get_info_from_current_ip()` can be called via JS and returns the JSON data. This only works if the option "Enable JS API" is checked. 
 
 ## HTTP Response Codes
 
@@ -32,8 +32,8 @@ var error = record.extra && record.extra.error;
 ## Caveats:
 
 * It is not possible to prevent securely that no other website is using this JSON Endpoint. That's why it is discouraged to use it for paid APIs like Maxmind Precision.
-* In order to improve this situation a little bit, the AJAX call tests the referer. If the referer domain is not the same domain as the wordpress `site_url()`, then the AJAX call will be rejected. (However, Referers may be forged easily.) If you are using other domains as source, add them to the wordpress filter `geoip_detect2_ajax_allowed_domains`.
-* Also, this API only works with the detected client ip, not an IP given by param. (But still, client IPs can be forged - it's hard to do but possible.)
+* In order to improve this situation a little bit, the AJAX call is testing the HTTP referer. If the referer domain is not the same domain as the wordpress `site_url()`, then the AJAX call will be rejected. (However, Referers may be forged easily.) If you are using other domains as source, add them to the wordpress filter `geoip_detect2_ajax_allowed_domains`.
+* Also, only `geoip_detect2_get_info_from_current_ip` can be called in this way, you cannot pass an IP as a URL parameter. (But still, client IPs can be forged - it's hard to do but possible.)
 * If you need to change the options such as `skipCache`, set them in the wordpress filter `geoip_detect2_ajax_options`.
 
 # Frontend JS (helper functions)
