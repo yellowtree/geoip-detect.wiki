@@ -57,20 +57,20 @@ jQuery(document).ready(function($) {
     $('.geo-continent').text(record.get('continent', 'Weird: no country detected.'));
     
     // Return the German name of the country, if not available, use English
-    $('.geo-country').text(record.getWithLocales('country', ['de']));
+    $('.geo-country').text(record.get_with_locales('country', ['de']));
     
     // Return the German name of the country, if not available, show "default text"
     $('.geo-country-de').text(record.get('country.names.de', 'default text'));
     
     // Try German first, then french, then english. The pseudo-property "name" is also supported ('city' would result in the same return value).
-    $('.geo-city').text(record.getWithLocales('city.name', ['de', 'fr', 'en'], 'No city detected.'));
+    $('.geo-city').text(record.get_with_locales('city.name', ['de', 'fr', 'en'], 'No city detected.'));
     
     // The same property names can be used as in the shortcode syntax 
     $('.geo-city-id').text(record.get('city.geoname_id'));
 
   }).catch(function(record) {
     // Geodata could not be detected.
-    console.error('WARNING Geodata Error:' + record.getMessage() );
+    console.error('WARNING Geodata Error:' + record.message() );
 
     // However, some properties could still be filled:
     $('.geo-ip').text(record.get('traits.ip_address'));
