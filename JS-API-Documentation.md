@@ -62,15 +62,17 @@ jQuery(document).ready(function($) {
     // Return the German name of the country, if not available, show "default text"
     $('.geo-country-de').text(record.get('country.names.de', 'default text'));
     
-    // Try German first, then french, then english. The pseudo-property "name" is also supported ('city' would result in the same return value).
-    $('.geo-city').text(record.get_with_locales('city.name', ['de', 'fr', 'en'], 'No city detected.'));
+    // Try French first, then German, then English. The pseudo-property "name" is also supported ('city' would result in the same return value).
+    $('.geo-city').text(record.get_with_locales('city.name', ['fr', 'de', 'en'], 'No city detected.'));
     
     // The same property names can be used as in the shortcode syntax 
     $('.geo-city-id').text(record.get('city.geoname_id'));
+    $('.geo-ip').text(record.get('traits.ip_address'));
 
   }).catch(function(record) {
     // Geodata could not be detected.
     console.error('WARNING Geodata Error:' + record.message() );
+    $('.geo-error').text(record.message());
 
     // However, some properties could still be filled:
     $('.geo-ip').text(record.get('traits.ip_address'));
@@ -78,10 +80,21 @@ jQuery(document).ready(function($) {
 
   // This will return the same JS promise as above, so that this will not result in a second AJAX request.
   geoip_detect.get_info().then(function(record) {
-    $('.geo-continent').text(record.get('country'));
+    $('.geo-country-2').text(record.get_with_locales('country', ['en']));
   }); 
 
 });
 ```
 
 
+```html
+Continent: <span class="geo-continent"></span><br>
+Country (de): <span class="geo-country"></span><br>
+Country (de): <span class="geo-country-de"></span><br>
+City (fr,de,en): <span class="geo-city"></span><br>
+City-Id: <span class="geo-city-id"></span><br>
+IP: <span class="geo-ip"></span><br>
+Error: <span class="geo-error"></span><br>
+
+Country (en): <span class="geo-country-2"></span><br>
+```
