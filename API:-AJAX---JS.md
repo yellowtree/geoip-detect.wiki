@@ -1,4 +1,4 @@
-(in [development](https://github.com/yellowtree/wp-geoip-detect/pull/59), not working yet)
+(in BETA since 2.11.0)
 
 (**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the caveats. Go to the [Pull Request](https://github.com/yellowtree/geoip-detect/pull/59) to discuss possible improvements.)
 
