@@ -50,6 +50,11 @@ wp_enqueue_script('geoip-detect-js');
 
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
+    if (record.error()) {
+      console.error('WARNING Geodata Error:' + record.error() );
+      $('.geo-error').text(record.error());
+    }
+
     // If no locales are given, use the website language
     $('.geo-continent').text(record.get('continent')); 
 
@@ -69,13 +74,6 @@ jQuery(document).ready(function($) {
     $('.geo-city-id').text(record.get('city.geoname_id'));
     $('.geo-ip').text(record.get('traits.ip_address'));
 
-  }).catch(function(record) {
-    // Geodata could not be detected.
-    console.error('WARNING Geodata Error:' + record.message() );
-    $('.geo-error').text(record.message());
-
-    // However, some properties could still be filled:
-    $('.geo-ip').text(record.get('traits.ip_address'));
   });
 
   // This will return the same JS promise as above, so that this will not result in a second AJAX request.
