@@ -109,7 +109,7 @@ function geoip_detect2_get_client_ip() { ... }
 ```
 
 ## Shortcodes
-(See [[Shortcode API Documentation]])
+(See [[API: Shortcodes]])
 
 ## JS API
-(See [[JS API Documentation]])
+(See [[API: AJAX]])
