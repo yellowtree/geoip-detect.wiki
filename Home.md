@@ -2,5 +2,5 @@ This is the home of the documentation of the Wordpress Plugin [GeoIP Detection](
 
 Documentation:
 * [[API Documentation]]
-* [[Shortcode API Documentation]]
-* [[JS API Documentation]]
+* [[API: Shortcodes]]
+* [[API: AJAX]]
