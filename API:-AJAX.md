@@ -55,6 +55,9 @@ jQuery(document).ready(function($) {
       $('.geo-error').text(record.error());
     }
 
+    // Debug: Show raw data of record. (Warning: No property in this object is guaranteed to exist.)
+    // console.log('Record', record.data);
+
     // If no locales are given, use the website language
     $('.geo-continent').text(record.get('continent')); 
 
