@@ -219,6 +219,7 @@ jQuery(document).ready(function($){
 });
 </script>
 <?php
+}
 add_action('wp_footer', 'geoip_detect_init_select2_jquery');
 ```
 (Of course you can save the files into your theme folder and change the urls accordingly, and you should update the versions if needed.)
