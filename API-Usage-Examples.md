@@ -7,7 +7,7 @@ if (function_exists('geoip_detect2_get_info_from_current_ip')) {
 	$userInfo = geoip_detect2_get_info_from_current_ip();
 	if ($userInfo->country->isoCode == 'DE') {
 		echo 'Hallo! Schön dass Sie hier sind!';
-	{
+	}
 } else {
 	echo '<!-- Warning: The plugin GeoIP Detection is not active. -->';
 }
