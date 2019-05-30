@@ -1,6 +1,6 @@
 (in BETA since 2.11.0. Discuss improvements [here](https://github.com/yellowtree/geoip-detect/issues/60) and/or send in Pull Requests ...)
 
-(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the caveats. Go to the [Pull Request](https://github.com/yellowtree/geoip-detect/pull/59) to discuss possible improvements.)
+(**BETA**: In order to enable this feature, go to /wp-admin/options.php and update `geoip-detect-ajax_beta` to `1`. Read on to understand the caveats.)
 
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
