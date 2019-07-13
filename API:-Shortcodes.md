@@ -12,7 +12,7 @@ Examples:
 `[geoip_detect2 property="country.isoCode" ip="8.8.8.8"]` -> US
 
 ```
-@param string $property		Property to read. Instead of '->', use '.'
+@param string $property		Property to read. For a list of all possible property names, see https://github.com/yellowtree/geoip-detect/wiki/Record-Properties#list-of-all-property-names
 @param string $lang			Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be shown if value not set (optional)
 @param string $skipCache	if 'true': Do not cache value (optional)
