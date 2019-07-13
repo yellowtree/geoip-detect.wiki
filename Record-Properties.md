@@ -36,7 +36,7 @@ $record->extra->error
 
 Error message of this lookup, if any. In error case $record->isEmpty is TRUE.
 
-#List of all property names
+# List of all property names
 
 The record can be accessed in PHP, in the Wordpress shortcodes and in AJAX. The shortcode names have a slightly different format.
 This list is for the shortcodes and AJAX API.
