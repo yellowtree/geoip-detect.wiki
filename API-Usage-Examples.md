@@ -116,6 +116,35 @@ function geoip_redirect(){
 }
 ```
 
+If you use a caching plugin, you will probably want to use the (AJAX mode)[https://github.com/yellowtree/geoip-detect/wiki/API:-AJAX]: (You need to enable AJAX & Frontend JS.)
+
+```js
+jQuery(document).ready(function($) {
+    // This condition prevents a redirect loop:
+    // Redirect only if the home page is called. Change this condition to the specific page or URL you need.
+    // You can remove it if the Javascript is not included in the page where the redirect below points to.
+    if (window.location.pathname != '/') return;
+
+    geoip_detect.get_info().then(function(record) {
+        if (record.error()) {
+            console.error('WARNING Geodata Error:' + record.error() );
+        }
+
+        var country = record.get('country.iso_code');
+        console.log('Country "' + country + '" detected');
+
+        if (country == 'DE') {
+            window.location.pathname = '/germany';
+        } else if (country == 'US') {
+            window.location.pathname = '/usa';
+        }
+    });
+
+});
+```
+(Add this to your site's JS file or, if you want to redirect only on a certain page, inside a `<script> ... </script>`)
+
+
 ### Calculate distance from a known location
 
 ```php
