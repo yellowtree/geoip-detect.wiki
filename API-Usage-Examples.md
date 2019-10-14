@@ -116,7 +116,7 @@ function geoip_redirect(){
 }
 ```
 
-If you use a caching plugin, you will probably want to use the (AJAX mode)[https://github.com/yellowtree/geoip-detect/wiki/API:-AJAX]: (You need to enable AJAX & Frontend JS.)
+If you use a caching plugin, you will probably want to use the [AJAX mode](https://github.com/yellowtree/geoip-detect/wiki/API:-AJAX): (You need to enable AJAX & Frontend JS.)
 
 ```js
 jQuery(document).ready(function($) {
