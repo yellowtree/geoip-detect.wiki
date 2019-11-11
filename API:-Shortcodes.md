@@ -142,6 +142,29 @@ Custom attribute name: `property` and `property_value` (or exclusive: `not_prope
 
 The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
 
+### Add a flag of the visitor's country
+(since 2.13.0)
+
+This shortcode requires plugin [SVG Flags](https://wordpress.org/plugins/svg-flags-lite/) to be installed.
+
+Simple use:
+```
+[geoip_detect2_current_flag]
+```
+
+All possible parameters:
+```
+[geoip_detect2_current_flag height="10% !important", width="30" class="extra-flag-class" squared="0" default="it"]
+```
+
+```
+@param int|string width   CSS Width of the flag `<span>`-Element (in Pixels or CSS including unit)
+@param int|string height  CSS Height of the flag `<span>`-Element (in Pixels or CSS including unit)
+@param int squared	     Instead of being 4:3, the flag should be 1:1 in ratio
+@param string $class 	 Extra CSS Class of element. All flags will have the class `flag-icon` anyway.
+@param string $default 	 Default Country in case the visitor's country cannot be determined
+```
+
 ### Where can I use these shortcodes?
 
 It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).
