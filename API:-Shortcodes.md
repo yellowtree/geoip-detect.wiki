@@ -145,7 +145,7 @@ The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
 ### Add a flag of the visitor's country
 (since 2.13.0)
 
-This shortcode requires plugin [SVG Flags](https://wordpress.org/plugins/svg-flags-lite/) to be installed.
+**Important:** This shortcode requires plugin [SVG Flags](https://wordpress.org/plugins/svg-flags-lite/) to be installed.
 
 Simple use:
 ```
