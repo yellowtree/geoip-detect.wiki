@@ -46,9 +46,11 @@ Each source has its advantages and disadvantages:
 | Maxmind GeoIP2 Lite City/Country database |   Free    | Medium     | High (File) |
 | Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) |
 | Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) |
+| ipstack                                   |  free/not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) |
 
 * If you choose "automatic", this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option. However, beware that the Lite database is not licensed GPL, but Creative Commons ShareAlike-Attribution (see FAQ below).
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
+* If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup which is bad if you have to comply to GDPR.
 * Column _Cost_: Please refer to the [vendor site](https://www.maxmind.com/en/home) to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 

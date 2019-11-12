@@ -116,6 +116,35 @@ function geoip_redirect(){
 }
 ```
 
+If you use a caching plugin, you will probably want to use the [AJAX mode](https://github.com/yellowtree/geoip-detect/wiki/API:-AJAX): (You need to enable AJAX & Frontend JS.)
+
+```js
+jQuery(document).ready(function($) {
+    // This condition prevents a redirect loop:
+    // Redirect only if the home page is called. Change this condition to the specific page or URL you need.
+    // You can remove it if the Javascript is not included in the page where the redirect below points to.
+    if (window.location.pathname != '/') return;
+
+    geoip_detect.get_info().then(function(record) {
+        if (record.error()) {
+            console.error('WARNING Geodata Error:' + record.error() );
+        }
+
+        var country = record.get('country.iso_code');
+        console.log('Country "' + country + '" detected');
+
+        if (country == 'DE') {
+            window.location.pathname = '/germany';
+        } else if (country == 'US') {
+            window.location.pathname = '/usa';
+        }
+    });
+
+});
+```
+(Add this to your site's JS file or, if you want to redirect only on a certain page, inside a `<script> ... </script>`)
+
+
 ### Calculate distance from a known location
 
 ```php
@@ -224,3 +253,115 @@ add_action('wp_footer', 'geoip_detect_init_select2_jquery');
 ```
 (Of course you can save the files into your theme folder and change the urls accordingly, and you should update the versions if needed.)
 
+### Change record data (e.g. for testing purposes)
+
+There is a wordpress filter that you can use in order to show the website as if shown from a specific location.
+Add the following code to your theme's `functions.php`:
+
+```php
+// Plugin Version <= 2.12.0 (but beware, does not really work if caching is enabled!) 
+// add_filter('geoip_detect2_record_data', 'change_geoip_data', 12, 2);
+
+// Plugin Version > 2.12.0
+add_filter('geoip_detect2_record_data_after_cache', 'change_geoip_data', 12, 2);
+
+function change_geoip_data($data, $ip) {
+	/*
+	 * Output record data - you can then copy it below into the $json variable
+	 * and change the attribute names that you are using in your code :
+	 */
+	//echo json_encode($data,  JSON_PRETTY_PRINT |  JSON_UNESCAPED_UNICODE); die();
+
+	$json = '{
+    "country": {
+        "iso_code": "DE",
+        "iso_code3": "DEU",
+        "geoname_id": 2921044,
+        "names": {
+            "en": "Germany",
+            "de": "Deutschland",
+            "it": "Germania",
+            "es": "Alemania",
+            "fr": "Allemagne",
+            "ja": "ドイツ連邦共和国",
+            "pt-BR": "Alemanha",
+            "ru": "Германия",
+            "zh-CN": "德国"
+        },
+        "is_in_european_union": true
+    },
+    "continent": {
+        "code": "EU",
+        "names": {
+            "en": "Europe",
+            "de": "Europa",
+            "it": "Europa",
+            "es": "Europa",
+            "fr": "Europe",
+            "ja": "ヨーロッパ",
+            "pt-BR": "Europa",
+            "ru": "Европа",
+            "zh-CN": "欧洲"
+        },
+        "geoname_id": 6255148
+    },
+    "location": {
+        "latitude": 48.843,
+        "longitude": 9.3626,
+        "accuracy_radius": 20,
+        "time_zone": "Europe\/Berlin"
+    },
+    "city": {
+        "geoname_id": 2885540,
+        "names": {
+            "en": "Korb"
+        }
+    },
+    "postal": {
+        "code": "71404"
+    },
+    "registered_country": {
+        "geoname_id": 2921044,
+        "is_in_european_union": true,
+        "iso_code": "DE",
+        "names": {
+            "de": "Deutschland",
+            "en": "Germany",
+            "es": "Alemania",
+            "fr": "Allemagne",
+            "ja": "ドイツ連邦共和国",
+            "pt-BR": "Alemanha",
+            "ru": "Германия",
+            "zh-CN": "德国"
+        }
+    },
+    "subdivisions": [
+        {
+            "geoname_id": 2953481,
+            "iso_code": "BW",
+            "names": {
+                "de": "Baden-Württemberg",
+                "en": "Baden-Württemberg Region",
+                "es": "Baden-Württemberg",
+                "fr": "Bade-Wurtemberg",
+                "ja": "バーデン＝ヴュルテンベルク州",
+                "ru": "Баден-Вюртемберг",
+                "zh-CN": "巴登-符腾堡"
+            }
+        }
+    ],
+    "traits": {
+        "ip_address": "88.64.140.9"
+    },
+    "is_empty": false,
+    "extra": {
+        "source": "auto",
+        "cached": 0,
+        "error": ""
+    }
+}';
+
+	$data = json_decode($json, true);
+	return $data;
+}
+```
