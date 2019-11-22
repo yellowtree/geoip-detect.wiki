@@ -92,7 +92,9 @@ If your website is available in EU-countries, it must comply to GDPR-Regulations
 
 1. If you use a web-based source (hostip.info, Maxmind Precision, ipstack), the plugin stores all IPs that visited the site in a cache (by default for 7 days) for performance reasons. If you want to disable this behavior, add `define('GEOIP_DETECT_READER_CACHE_TIME', 0);` in your theme's `function.php`. 
 
-2. If you are using AJAX/JS mode, then the plugin is storing the geo-information of the user as a cookie. This should be mentioned in the privacy policy. You can disable the setting of the cookie by adding the following code in your theme's `function.php` - however, this will probably increase the server load (depending on your implementation).
+2. If you use the source Ipstack.com, you must use encryption (thus you need to pay to ipstack.com because their free plans currently do not allow encryption).
+
+3. If you are using AJAX/JS mode, then the plugin is storing the geo-information of the user as a cookie. This should be mentioned in the privacy policy. You can disable the setting of the cookie by adding the following code in your theme's `function.php` - however, this will probably increase the server load (depending on your implementation).
 
 ```php
 add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
@@ -101,7 +103,7 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
 });
 ```
 
-3. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal.
+4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal.
 
 ## What do you mean by "This plugin is charity-ware"?
 
