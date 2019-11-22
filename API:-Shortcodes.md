@@ -165,6 +165,12 @@ All possible parameters:
 @param string $default 	 Default Country in case the visitor's country cannot be determined
 ```
 
+If you want to style all flags:
+
+```css
+.flag-icon { margin-top: 4px !important; }
+```
+
 ### Where can I use these shortcodes?
 
 It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).
