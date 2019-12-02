@@ -160,9 +160,10 @@ All possible parameters:
 ```
 @param int|string width   CSS Width of the flag `<span>`-Element (in Pixels or CSS including unit)
 @param int|string height  CSS Height of the flag `<span>`-Element (in Pixels or CSS including unit)
+@param string skipCache	if 'true': Do not cache value (optional)
 @param int squared	     Instead of being 4:3, the flag should be 1:1 in ratio
-@param string $class 	 Extra CSS Class of element. All flags will have the class `flag-icon` anyway.
-@param string $default 	 Default Country in case the visitor's country cannot be determined
+@param string class 	 Extra CSS Class of element. All flags will have the class `flag-icon` anyway.
+@param string default 	 Default Country in case the visitor's country cannot be determined
 ```
 
 If you want to style all flags:
