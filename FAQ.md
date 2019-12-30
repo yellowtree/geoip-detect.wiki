@@ -26,7 +26,7 @@ Shipping to Germany is especially cheap!
 ```
 
 You need to enable the option `Add a country-specific CSS class to the <body>-Tag` to make this work.
-See [API Usage Examples#css-use] for a more elaborate example.
+See [[API Usage Examples#css-use]] for a more elaborate example.
 
 ## How can I add the current country name as text in my page?
 
@@ -34,7 +34,7 @@ Add this plugin shortcode somewhere in the page or post content:
 
     Wie ist das Wetter in [geoip_detect2 property="country.name" lang="de" default="ihrem Land"] ?
 
-For more information, check the [[API Documentation]] and [[API Usage Examples]].  
+For more information, check the [[API: Shortcodes]] documentation and [[API Usage Examples]].  
 
 ## Which data source should I choose?
 
