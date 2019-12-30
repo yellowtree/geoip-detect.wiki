@@ -48,12 +48,13 @@ Each source has its advantages and disadvantages:
 | Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
 | ipstack                                   |  free/not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
 
-* If you choose "automatic" and enter the account's api key, this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option.
+* If you choose "automatic" and enter the account's license key, this plugin will install "Maxmind GeoIP2 Lite City" and update it every few days. This is the easiest option.
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
 * If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup which is bad if you have to comply to GDPR.
 * Column _Cost_: Please refer to the [vendor site](https://www.maxmind.com/en/home) to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 
+* Column _Registration_: Some services require you to sign up at their website before you can use this datasource.
 
 ## Can I change the time period how long the data is cached?
 
@@ -66,7 +67,10 @@ if (!defined('GEOIP_DETECT_READER_CACHE_TIME'))
 
 ## The Maxmind Lite databases are restricted by an EULA. Can I host a form where users can look-up the geographic information of an IP?
 
-In general, no. Read the [Site Licence Overview](https://www.maxmind.com/en/site-license-overview) or the [EULA](https://www.maxmind.com/en/end-user-license-agreement#internal-restricted-business-purposes) for all details. 
+In general, no. Read the information by Maxmind:
+
+* [Site Licence Overview](https://www.maxmind.com/en/site-license-overview) 
+* Details: [End User Licence Agreement](https://www.maxmind.com/en/end-user-license-agreement#internal-restricted-business-purposes)
 
 (This changed on Dec 30, 2019. Before, the databases were licenced "Creative Commons ShareAlike-Attribution" - this is not the case anymore.)
 
