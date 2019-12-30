@@ -40,15 +40,15 @@ For more information, check the [[API Documentation]] and [[API Usage Examples]]
 
 Each source has its advantages and disadvantages:
 
-|                                          |    Cost   |  Precision | Performance |
-| ----------------------------------------- | :-------: | :--------: | :---------: |
-| HostIP.info                               |   Free    |  Low       | Low (Web-API) | 
-| Maxmind GeoIP2 Lite City/Country database |   Free    | Medium     | High (File) |
-| Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) |
-| Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) |
-| ipstack                                   |  free/not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) |
+|                                           |    Cost   |  Precision | Performance | Registration |
+| ----------------------------------------- | :-------: | :--------: | :---------: | :----------: |
+| HostIP.info                               |   Free    |  Low       | Low (Web-API) | No         |
+| Maxmind GeoIP2 Lite City/Country database |   Free    |  Medium    | High (File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
+| Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
+| Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
+| ipstack                                   |  free/not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
 
-* If you choose "automatic", this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option. However, beware that the Lite database is not licensed GPL, but Creative Commons ShareAlike-Attribution (see FAQ below).
+* If you choose "automatic" and enter the account's api key, this plugin will install "Maxmind GeoIP2 Lite City" and update it monthly. This is the easiest option.
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
 * If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup which is bad if you have to comply to GDPR.
 * Column _Cost_: Please refer to the [vendor site](https://www.maxmind.com/en/home) to view current prices. The price depends on several factors: if you need city or country data, if pay per month, per year, or per query, etc.
@@ -64,23 +64,11 @@ if (!defined('GEOIP_DETECT_READER_CACHE_TIME'))
 	define('GEOIP_DETECT_READER_CACHE_TIME', 14 * DAY_IN_SECONDS);
 ```
 
-## The Maxmind Lite databases are licensed Creative Commons ShareAlike-Attribution. When do I need to give attribution?
+## The Maxmind Lite databases are restricted by an EULA. Can I host a form where users can look-up the geographic information of an IP?
 
-Maxmind is writing:
+In general, no. Read the [Site Licence Overview](https://www.maxmind.com/en/site-license-overview) or the [EULA](https://www.maxmind.com/en/end-user-license-agreement#internal-restricted-business-purposes) for all details. 
 
-<pre>
-"In most cases, a Wordpress site or other site that auto-detects
-a default location/currency/language is not providing the GeoLite data
-to others so they do not need to attribute. In contrast, a site that
-allows users to look-up their own or other IP addresses would not 
-to attribute since the data is being provided to others. ...
-
-Please take a look at the following FAQ:
-https://wiki.creativecommons.org/FAQ#Do_I_always_have_to_attribute_the_creator_of_the_licensed_material.3F "
-</pre>
-
-Link to the official Licence information:
-http://dev.maxmind.com/geoip/geoip2/geolite2/
+(This changed on Dec 30, 2019. Before, the databases were licenced "Creative Commons ShareAlike-Attribution" - this is not the case anymore.)
 
 ## Does this plugin work in a WordPress MultiSite-Network environment?
 
