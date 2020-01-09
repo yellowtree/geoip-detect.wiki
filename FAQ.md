@@ -97,6 +97,8 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
 
 4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal.
 
+
+
 ## What do you mean by "This plugin is charity-ware"?
 
 I have decided against trying to make this plugin profitable. Also, the work project I have been developing this for is long finished. If you want to encourage me to keep on maintaining this, and say "thank you for your work", please consider donating for this charity:
@@ -104,3 +106,7 @@ I have decided against trying to make this plugin profitable. Also, the work pro
 [Youth With A Mission, Hainichen, Germany](http://www.jmem-hainichen.de/homepage) is a Christian non-profit organisation whose main aim is to strengthen the value of family in society.
 
 [Paypal Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BSYUZHS8FH3CL)
+
+## How can I test that my geoip-implementation works?
+You can use a VPN provider to get an IP in your desired country and test using that output. 
+Alternatively, you can use tools dedicated for Geo-IP testing such as [GeoScreenshot](https://www.geoscreenshot.com/)
