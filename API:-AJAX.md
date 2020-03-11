@@ -37,7 +37,7 @@ var error = record.extra && record.extra.error;
 
 (**BETA WARNING:** This API might change. Watch the changelog.) 
 
-This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually]()
+This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually](API-Usage-Examples#ajax-enqueue-the-js-file-manually)
 
 ```js
 // Example to show JS usage
