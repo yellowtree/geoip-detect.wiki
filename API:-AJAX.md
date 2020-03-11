@@ -37,11 +37,7 @@ var error = record.extra && record.extra.error;
 
 (**BETA WARNING:** This API might change. Watch the changelog.) 
 
-This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or, if you only need this JS on some sites, enqueue the JS file manually:
-
-```php
-wp_enqueue_script('geoip-detect-js');
-```
+This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually]()
 
 ```js
 // Example to show JS usage
@@ -85,7 +81,6 @@ jQuery(document).ready(function($) {
 });
 ```
 
-
 ```html
 Continent: <span class="geo-continent"></span><br>
 Country (de): <span class="geo-country"></span><br>
@@ -97,3 +92,4 @@ Error: <span class="geo-error"></span><br>
 
 Country (en): <span class="geo-country-2"></span><br>
 ```
+
