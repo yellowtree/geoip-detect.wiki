@@ -93,7 +93,7 @@ Error: <span class="geo-error"></span><br>
 Country (en): <span class="geo-country-2"></span><br>
 ```
 
-By default, the result is cached in a browser cookie so that subsequent visits by the same visit will not issue a new AJAX request. You can configure this behaviour like this:
+By default, the result is cached in a browser cookie so that subsequent visits by the same visit will not issue a new AJAX request. You can configure this behaviour in your theme's `function.php` like this:
 
 ```php
 add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
