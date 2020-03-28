@@ -1,4 +1,4 @@
-### GeoIP Information
+### Geolocation Information
 
 Examples:
 
