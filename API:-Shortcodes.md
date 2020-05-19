@@ -56,6 +56,9 @@ As above, with CSS id "#id" and class ".class"
 `[geoip_detect2_countries_select name="mycountry" include_blank="true"]`<br>
 Country names are in the current site language. User can also choose '---' for no country at all.
 
+`[geoip_detect2_countries name="mycountry" flag="true" tel="true"]`
+Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it
+
 `[geoip_detect2_countries_select name="mycountry" selected="US"]`<br>
 "United States" is preselected, there is no visitor IP detection going on here
 
@@ -70,6 +73,9 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $selected Which country to select by default (2-letter ISO code.) (optional. If not set, the country will be detected by client ip.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
+@param bool   $flag          If a flag should be added before the country name
+@param bool   $tel           If the international code should be added after the country name
+
 ```
 
 
