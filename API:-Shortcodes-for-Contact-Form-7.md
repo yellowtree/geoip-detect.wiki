@@ -11,6 +11,10 @@ A list of all country names in French (with CSS id "#id" and class ".class"), th
 `[geoip_detect2_countries mycountry include_blank]`<br>
 Country names are in the current site language. User can also choose '---' for no country at all.
 
+`[geoip_detect2_countries mycountry flag tel]`<br>
+(Since 3.0.5)<br>
+Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it
+
 `[geoip_detect2_countries mycountry "US"]`<br>
 "United States" is preselected, there is no visitor IP detection going on here
 
