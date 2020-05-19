@@ -134,11 +134,17 @@ TEXT will be hidden if the user is in France, except if he lives in Paris or Lyo
 ```
 TEXT will be shown if the user is living in the Timezone Europe/Berlin. `property` can take any property name.
 
+```
+[geoip_detect2_show_if property="country.isInEuropeanUnion" property_value="true"]TEXT
+[/geoip_detect2_show_if]
+```
+Show TEXT if the visitor is in the european union
+
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
 
 Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivision`/`not_region`/`not_state` (those are aliased, choose any), `not_city`
 
-Custom attribute name: `property` and `property_value` (or exclusive: `not_property_value`)
+Other attribute names: `property` and `property_value` (or exclusive: `not_property_value`)
 
 The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
 
