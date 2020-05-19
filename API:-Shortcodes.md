@@ -57,6 +57,7 @@ As above, with CSS id "#id" and class ".class"
 Country names are in the current site language. User can also choose '---' for no country at all.
 
 `[geoip_detect2_countries name="mycountry" flag="true" tel="true"]`
+(since 3.0.5)<br>
 Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it
 
 `[geoip_detect2_countries_select name="mycountry" selected="US"]`<br>
