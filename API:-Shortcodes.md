@@ -71,7 +71,7 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $id CSS Id of element
 @param string $class CSS Class of element
 @param string $lang Language(s) (optional. If not set, current site language is used.)
-@param string $selected Which country to select by default (2-letter ISO code.) (optional. If not set, the country will be detected by client ip.)
+@param string $selected Which country to select by default (2-letter [ISO-Code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).) (optional. If not set, the country will be detected by client ip.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
 @param bool   $flag          If a flag should be added before the country name
@@ -115,7 +115,7 @@ As above, but in case the city is unknown, use "Paris"
 
 - All conditions are combined with AND.
 - All conditions can take various possible values (OR) seperated by comma (,)
-- All conditions can be given as Iso-Code, full name or GeonamesId
+- All conditions can be given as [ISO-Code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), full name or GeonamesId
 - WARNING: These shortcodes cannot be nested. (You cannot nest shortcodes of the same name in Wordpress.) Instead, split it into several shortcode blocks or combine the conditions in one shortcode.
 - WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris".
 
