@@ -135,4 +135,4 @@ For PHP, camelCase these properties, i.e. `country.iso_code` becomes `$record->c
 
 See [Maxmind properties](http://dev.maxmind.com/geoip/geoip2/web-services/) to access the documentation what their values mean.
 
-Iso country Codes are [2-letter ISO 3166-1 codes](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+Iso country Codes are [2-letter ISO 3166-1 codes](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements).
