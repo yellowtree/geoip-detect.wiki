@@ -3,7 +3,7 @@ Bug fixes and features, that are not be released, usually sit in the repository 
 ## Installation
 
 1. Download the beta version of the plugin here: [Download](https://github.com/yellowtree/geoip-detect/archive/master.zip)
-2. Unpack the content of the `master.zip` and upload the folder (`geoip-detect-master`) via FTP into /wp-content/plugins
+2. Unpack the content of the file `geoip-detect-master.zip` and upload the folder (`geoip-detect-master`) via FTP into /wp-content/plugins
 3. Via FTP, rename the current folder `geoip-detect` to a different name. You can revert this rename if you realize that the beta version doesn't work.
 4. Still via FTP, rename the beta folder `geoip-detect-master` to `geoip-detect`
 5. You're done! If you want to check if the beta version is correctly installed, check the plugin version (e.g. `3.1.0-beta`) in the wordpress admin plugin list
