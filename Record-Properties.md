@@ -33,8 +33,36 @@ Source that this record is coming from.
 $record->extra->error
 ```
 (since 2.4.0)
-
 Error message of this lookup, if any. In error case $record->isEmpty is TRUE.
+
+<br>
+
+```php
+$record->extra->flag
+```
+(since 2.12.1)
+Unicode flag of the country of the visitor
+
+
+<br>
+
+```php
+$record->extra->tel
+```
+(since 2.12.1)
+International telefone code (such as +1) of the visitor
+
+
+<br>
+
+```php
+$record->extra->original
+```
+(since 2.12.0)
+
+Original data array that the Web-API (such as hostinfo or ipstack) had returned.
+
+
 
 # List of all property names
 
@@ -126,9 +154,14 @@ maxmind.queries_remaining
 
 is_empty
 
+extra.flag
+extra.tel
 extra.cached
 extra.source
 extra.error
+
+# This is available for datasources such as ipstack
+extra.original
 ```
 
 For PHP, camelCase these properties, i.e. `country.iso_code` becomes `$record->country->isoCode`.

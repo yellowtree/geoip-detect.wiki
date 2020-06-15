@@ -112,3 +112,7 @@ I have decided against trying to make this plugin profitable. Also, the work pro
 ## How can I test that my geoip-implementation works?
 You can use a VPN provider to get an IP in your desired country and test using that output. 
 Alternatively, you can use tools dedicated for Geo-IP testing such as [GeoScreenshot](https://www.geoscreenshot.com/)
+
+## How can I install a beta version of this plugin?
+
+See [[Beta Testing]].
