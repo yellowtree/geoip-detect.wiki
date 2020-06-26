@@ -13,7 +13,7 @@ Country names are in the current site language. User can also choose '---' for n
 
 `[geoip_detect2_countries mycountry flag tel]`<br>
 (since 3.0.5)<br>
-Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it
+Country names have a UTF-8 flag (or ISO-Code) in front of the country name, and the (+1) internation phone code after it
 
 `[geoip_detect2_countries mycountry "US"]`<br>
 "United States" is preselected, there is no visitor IP detection going on here
@@ -28,6 +28,8 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $lang Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param string $include_blank If this value exists, a empty value will be prepended ('---', i.e. no country) (optional)
+@param bool   $flag          If a flag should be added before the country name (In Windows, there are no flags, ISO-Country codes instead. This is a design choice by Windows.)
+@param bool   $tel           If the international code should be added after the country name
 ```
 
 ### Create a text input that is prefilled with a geodetected property
