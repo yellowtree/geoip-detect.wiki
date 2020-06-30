@@ -39,10 +39,10 @@ Property can be: continent, country, city, postal.code or any other property und
 
 Examples:
 
-`[geoip_detect2_text_input property:city lang:fr id:id class:class]`<br>
+`[geoip_detect2_text_input city property:city lang:fr id:id class:class]`<br>
 A text input that has the detetected city as default (with CSS id "#id" and class ".class")
 
-`[geoip_detect2_text_input property:city lang:fr id:id class:class default:Paris]`<br>
+`[geoip_detect2_text_input city yproperty:city lang:fr id:id class:class default:Paris]`<br>
 As above, but in case the city is unknown, use "Paris"
 
 

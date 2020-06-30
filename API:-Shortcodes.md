@@ -58,7 +58,8 @@ Country names are in the current site language. User can also choose '---' for n
 
 `[geoip_detect2_countries name="mycountry" flag="true" tel="true"]`
 (since 3.0.5)<br>
-Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it
+Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it <br>
+(In Windows, there are no flags, ISO-Country codes instead. This is a design choice by Windows.)
 
 `[geoip_detect2_countries_select name="mycountry" selected="US"]`<br>
 "United States" is preselected, there is no visitor IP detection going on here
