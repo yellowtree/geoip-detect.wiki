@@ -56,6 +56,15 @@ International telefone code (such as +1) of the visitor
 <br>
 
 ```php
+$record->extra->countryIsoCode3
+```
+(since 3.1.1)
+ISO-3166 alpha3 version of `$record->country` 
+
+
+<br>
+
+```php
 $record->extra->original
 ```
 (since 2.12.0)
@@ -159,8 +168,9 @@ extra.tel
 extra.cached
 extra.source
 extra.error
+extra.country_iso_code3
 
-# This is available for datasources such as ipstack
+# This is available for web-api datasources such as ipstack/hostinfo
 extra.original
 ```
 
