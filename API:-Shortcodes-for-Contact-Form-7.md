@@ -35,7 +35,7 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 ### Create a text input that is prefilled with a geodetected property
 (since 2.10.0)
 
-Property can be: continent, country, city, postal.code or any other property understood by the shortcode `geoip_detect2`
+Property can be: continent, country, city, postal.code, location.timeZone or any other property understood by the shortcode `geoip_detect2`
 
 Examples:
 
