@@ -35,7 +35,7 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 ### Create a text input that is prefilled with a geodetected property
 (since 2.10.0)
 
-Property can be: continent, country, city, postal.code or any other property understood by `geoip_detect2_get_info_from_ip`
+Property can be: continent, country, city, postal.code or any other property understood by the shortcode `geoip_detect2`
 
 Examples:
 
@@ -45,6 +45,8 @@ A text input that has the detetected city as default (with CSS id "#id" and clas
 `[geoip_detect2_text_input city property:city lang:fr id:id class:class default:Paris]`<br>
 As above, but in case the city is unknown, use "Paris"
 
+`[geoip_detect2_text_input postal property:postal.code class:hidden type:hidden]`<br>
+An invisible text input containing the postal code. (The `type` parameter is available since 3.1.2)
 
 
 

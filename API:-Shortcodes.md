@@ -96,12 +96,16 @@ A text input that has the detetected city as default (with CSS id "#id" and clas
 `[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class" default="Paris"]`<br>
 As above, but in case the city is unknown, use "Paris"
 
+`[geoip_detect2_text_input name="postal" property="postal.code" type="hidden"]`<br>
+An invisible text input containing the postal code. 
+
 ```
 @param string $property Maxmind property string (e.g. "city" or "postal.code")
 @param string $name Name of the form element
 @param bool   $required If the field is required or not
 @param string $id CSS Id of element
 @param string $class CSS Class of element
+@param string $type HTML input type of element ("text" by default) (@since 3.1.2)
 @param string $lang Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param bool 	 $skip_cache
