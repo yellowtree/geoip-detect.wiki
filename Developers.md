@@ -16,7 +16,7 @@ Generally, I am very open to accept contributions, and to help those who take th
 
 The target audience of this plugin are the *Wordpress coders*. They can use the functionality provided by this plugin on their (clients'?) sites, in their plugins or themes, etc. In some cases, integrating into other standard plugins is part of this project, but most of the time, this plugin will *be integrated* and thus, has to have a stable and documented API. (Only functions in [api.php](https://github.com/yellowtree/geoip-detect/blob/master/api.php), and documented Wordpress filters, are deemed official API.)
 
-However, more and more also non-coders are using this plugin. That's ok, as it can be helpful to them as well (for example via the shortcodes) - and if I find ways of decreasing the number of support requests I get from them, that's great - but they are not my main audience. End-Users would need a simplified UI that helps them set up the plugin (the issues I get most contacted about are *reverse proxies* and *site caches*). 
+However, more and more also non-coders are using this plugin. That's ok, as it can be helpful to them as well (for example via the shortcodes) - and if I find ways of decreasing the number of support requests I get from them, that's great - but they are not my main audience. End-Users would need a simplified UI that helps them set up the plugin (the issues I get most contacted about are *reverse proxies* and *site caches*), so if you want to create a frontend for this, that would be great. It's not my priority, though. 
 
 ## About coding
 
