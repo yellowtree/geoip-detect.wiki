@@ -7,6 +7,7 @@ Documentation (How to use it):
 * [[API: AJAX]] - if you are using a page cache, this is a great option. You need to code in JS, though.
 
 Other documentation:
-* [How to install a beta version](Beta Testing)
-* [All supported geo properties](Record Properties)
+* [[How to install a beta version]](Beta Testing)
+* [[All supported geo properties]](Record Properties)
+* [[Information for modifying the code of this plugin]](Developers)
 
