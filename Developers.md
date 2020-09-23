@@ -29,7 +29,9 @@ However, more and more also non-coders are using this plugin. That's ok, as it c
 
 ## Phpunit tests
 
-After each commit that is uploaded to the repo, Travis executes all tests. If you want to execute them locally:
+After each commit that is uploaded to the repo, Travis executes all tests. (So if it is too complicated for you too install all this, just create the pull request and wait for the travis tests to execute.)
+
+If you want to execute them locally:
 
 ```
 phpunit

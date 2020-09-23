@@ -385,3 +385,24 @@ if (in_array($server_request, $whitelist)) {
 	geoip_detect2_enqueue_javascript();
 }
 ```
+
+### Allowing access only from a certain country
+
+Be very careful with this. Even if you only have DE customers, they might be temporarily in another country etc. ... 
+And if you are blocking on city/region level, check if the accuracy of the IP database you use is high enough for your purposes.
+
+```php
+add_action('plugins_loaded', function() {
+    if (!function_exists('geoip_detect2_get_info_from_current_ip')) {
+        return;
+    }
+    if ( is_admin() || is_user_logged_in() ) { // No restrictions for Wordpress admin
+        return;
+    }
+
+    $userInfo = geoip_detect2_get_info_from_current_ip();
+    if ($userInfo->country->isoCode != 'DE') {
+        wp_die('This website is available only in Germany. You can contact us at info@example.org');
+    }
+});
+```
