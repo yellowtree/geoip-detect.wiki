@@ -61,6 +61,14 @@ $record->extra->countryIsoCode3
 (since 3.1.1)
 ISO-3166 alpha3 version of `$record->country` 
 
+<br>
+
+```php
+$record->extra->currencyCode
+```
+(since 3.1.2)
+ISO 4217 currency code of the country
+
 
 <br>
 
@@ -169,6 +177,7 @@ extra.cached
 extra.source
 extra.error
 extra.country_iso_code3
+extra.currency_code
 
 # This is available for web-api datasources such as ipstack/hostinfo
 extra.original
