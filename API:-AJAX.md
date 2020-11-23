@@ -40,7 +40,7 @@ var error = record.extra && record.extra.error;
 This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually](API-Usage-Examples#ajax-enqueue-the-js-file-manually)
 
 ```js
-// Example to show JS usage
+// Example to show JS usage (assuming jQuery is available on your frontend - jQuery is not required for the plugin itself)
 
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
