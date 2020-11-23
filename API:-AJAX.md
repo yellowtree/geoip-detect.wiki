@@ -1,5 +1,3 @@
-(in BETA since 2.11.0. Discuss improvements [here](https://github.com/yellowtree/geoip-detect/issues/60) and/or send in Pull Requests ...)
-
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
 # JSON Endpoint
@@ -34,8 +32,6 @@ var error = record.extra && record.extra.error;
 * If you need to change the options such as `skipCache`, set them in the wordpress filter `geoip_detect2_ajax_options`.
 
 # Frontend JS (helper functions)
-
-(**BETA WARNING:** This API might change. Watch the changelog.) 
 
 This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually](API-Usage-Examples#ajax-enqueue-the-js-file-manually)
 
