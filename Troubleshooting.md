@@ -15,7 +15,7 @@ This can be because of one of these 3 common problems:
 
 #### Possible solutions
 - Probably there are reverse proxies in between the website and the client, either as a software running on your server (such as nginx) or other servers as part of your hosting setup (load balancing, CDN, or similar). This needs to be configured:
-- Go to  `Tools > Geolocation Lookup`, click on `(Not correct?)`. (You arrive at the Client IP Debug Panel)
+- Go to  `Tools > Geolocation Lookup`, click on `(Not correct?)`. (You arrive at the `Client IP Debug Panel`)
   - Is the real client IP listed in `HTTP_X_FORWARDED_FOR` ? Then you need to configure your reverse proxy settings: 
     1. Copy the IP from `REMOTE_ADDR`
     2. Go to `Settings > Geolocation IP Detection`
@@ -23,7 +23,7 @@ This can be because of one of these 3 common problems:
     4. Add the IP from `REMOTE_ADDR` to `IPs of trusted proxies:` (ideally you make sure it's either internal IPs or IPs that belong to the IP space of your hosting provider)
     5. Add the other IPs from `HTTP_X_FORWARDED_FOR` that are not your real client IP
     6. If your server supports IPv6, make sure you include both the IPv4 and IPv6 adresses of these proxies. You can try it by accessing your website via IPv4 / IPv6.
-  - If the IP is nowhere, then you found a special reverse proxy that either uses a different HTTP header for the real client IP or it's not configured to pass on the client IP. Talk with your administrator about it.
+  - If that IP is nowhere else on that page, then you found a special reverse proxy that either uses a different HTTP header for the real client IP or it's not configured to pass on the client IP. Talk with your administrator about it.
 
 ## Q2: Sometimes the IP detection shows the correct results, but sometimes not?
 
