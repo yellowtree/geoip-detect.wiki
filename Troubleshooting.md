@@ -3,7 +3,7 @@
 ## Q0: Country X is detected for my IP, but I know country Y is correct?
 
 This can be because of one of these 3 common problems:
-- Check if the detected IP of the client is the correct (see Q1 below)
+- Is the detected IP of the client the real client IP? (see Q1 below)
 - Do you use a page caching plugin? (see Q2 below)
 - Is the data of the database provider wrong? (see Q3 below)
 
