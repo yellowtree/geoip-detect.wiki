@@ -1,4 +1,4 @@
-Here is a list of common problems and how to debug them.
+*Here is a list of common problems and how to debug them.*
 
 ## Country X is detected for my IP, but I know country Y is correct?
 
@@ -18,20 +18,16 @@ Reverse proxy?
 
 ## Sometimes the IP detection shows the correct results, but sometimes not?
 
-How to diagnose:
-----------------
+#### How to diagnose:
 
-Do you use a site cache, or a HTML optimizing plugin? (Does it work when you are logged in in the Wordpress backend, and only sometimes/not at all when you are logged out. Then most certainly it is a caching mechanism.)
+* Do you use a site cache, or a HTML optimizing plugin? (Does it work when you are logged in in the Wordpress backend, and only sometimes/not at all when you are logged out. Then most certainly it is a caching mechanism.)
+* Is there a CDN/reverse proxy in front of your server? The plugin tries to disable the site caching mechanism of such proxies, but it's up to them if they honor these requests or not. 
+* If you can, disable the caching globally to check if that's the problem.
 
-Is there a CDN/reverse proxy in front of your server? The plugin tries to disable the site caching mechanism of such proxies, but it's up to them if they honor these requests or not. 
+#### Possible solutions:
 
-If you can, disable the caching globally to check if that's the problem.
-
-Possible solutions:
--------------------
-
-- Enable the option "Disable caching a page that contains a shortcode or API call to geo-dependent functions.". This option should be enabled if you use any kind of site cache, or you make sure that those sites are not cached differently.
-- Or: Use the AJAX mode instead (might need some JS programming). It is made for the use-case of site plugins.
+* Enable the option "Disable caching a page that contains a shortcode or API call to geo-dependent functions.". This option should be enabled if you use any kind of site cache, or you make sure that those sites are not cached differently.
+* Or: Use the AJAX mode instead (might need some JS programming). It is made for the use-case of site plugins.
 
 
 ## How can I check if the database provider has the correct information?
