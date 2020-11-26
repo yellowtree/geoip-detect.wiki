@@ -8,7 +8,7 @@ Documentation (How to use it):
 
 Other documentation:
 * [Something is not working - Troubleshooting](https://github.com/yellowtree/geoip-detect/wiki/Troubleshooting)
-* [How to install a beta version](https://github.com/yellowtree/geoip-detect/wiki/Beta-Testing)
-* [All supported geo properties](https://github.com/yellowtree/geoip-detect/wiki/Record-Properties)
-* [Information for modifying the code of this plugin](https://github.com/yellowtree/geoip-detect/wiki/Developers)
+* [How to install a beta version - Beta-Testing](https://github.com/yellowtree/geoip-detect/wiki/Beta-Testing)
+* [All supported geo properties - Record Properties](https://github.com/yellowtree/geoip-detect/wiki/Record-Properties)
+* [Information for modifying the code of this plugin - Developers](https://github.com/yellowtree/geoip-detect/wiki/Developers)
 
