@@ -1,3 +1,5 @@
+You are using a site cache? This is what AJAX mode is made for.
+
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
 # JSON Endpoint
@@ -99,3 +101,31 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
     return $data;
 });
 ```
+
+### Enqueue the JS file manually
+
+If you only need this JS on some sites, enqueue the JS file manually and uncheck the option `Add JS to make the access to the AJAX endpoint easier.`.
+
+You can add the shortcode `[geoip_detect2_enqueue_javascript]` (since 3.3.0) on the pages/posts where you have geo-dependent content. 
+
+Or, if you need a more general solution:
+
+```php
+$whitelist = [
+	'/' /* home */,
+	'/some/query/',
+	'/other/page/'
+];
+
+$server_request = $_SERVER['REQUEST_URI'];
+// Comment this line if you also want to match GET parameters like /path/?page=34
+$server_request = parse_url($server_request, PHP_URL_PATH);
+
+if (in_array($server_request, $whitelist)) {
+	geoip_detect2_enqueue_javascript();
+}
+```
+
+# Country-specific CSS class for the <body>-Tag
+
+If you have enabled the option `Add a country-specific CSS class to the <body>-Tag.`, enabling AJAX mode and Frontend JS will add these CSS classes via AJAX as well.

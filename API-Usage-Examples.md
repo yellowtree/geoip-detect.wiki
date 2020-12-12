@@ -368,23 +368,7 @@ function change_geoip_data($data, $ip) {
 
 ### AJAX: Enqueue the JS file manually
 
-If you only need this JS on some sites, enqueue the JS file manually and uncheck the option `Add JS to make the access to the AJAX endpoint easier.`:
-
-```php
-$whitelist = [
-	'/' /* home */,
-	'/some/query/',
-	'/other/page/'
-];
-
-$server_request = $_SERVER['REQUEST_URI'];
-// Comment this line if you also want to match GET parameters like /path/?page=34
-$server_request = parse_url($server_request, PHP_URL_PATH);
-
-if (in_array($server_request, $whitelist)) {
-	geoip_detect2_enqueue_javascript();
-}
-```
+Moved to 
 
 ### Allowing access only from a certain country
 
