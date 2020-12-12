@@ -190,6 +190,15 @@ If you want to style all flags:
 .flag-icon { margin-top: 4px !important; }
 ```
 
+### AJAX Mode:
+(since 3.3.0)
+
+```
+[geoip_detect2_enqueue_javascript]
+```
+
+Enqueue the helper JS for this page only. Useful if only that page(s) depend use the geo-API.
+
 ### Where can I use these shortcodes?
 
 It works in a post or page content, but not in a title. If you use it in your theme, use [do_shortcode()](https://codex.wordpress.org/Function_Reference/do_shortcode).

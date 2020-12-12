@@ -368,7 +368,7 @@ function change_geoip_data($data, $ip) {
 
 ### AJAX: Enqueue the JS file manually
 
-Moved to 
+Moved to [https://github.com/yellowtree/geoip-detect/wiki/API%3A-AJAX#enqueue-the-js-file-manually]
 
 ### Allowing access only from a certain country
 
