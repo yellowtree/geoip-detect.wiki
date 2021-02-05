@@ -1,4 +1,4 @@
-You are using a site cache? This is what AJAX mode is made for.
+You are using a site cache? This is what AJAX mode is made for. It needs to be enabled in the options.
 
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
@@ -129,3 +129,23 @@ if (in_array($server_request, $whitelist)) {
 # Country-specific CSS class for the <body>-Tag
 
 If you have enabled the option `Add a country-specific CSS class to the <body>-Tag.`, enabling AJAX mode and Frontend JS will add these CSS classes via AJAX as well.
+
+# Resolve shortcodes (via AJAX)
+
+If this option is enabled, the shortcodes will generate HTML contains placeholder tags (span) that are filled via the helper JS functions of the plugin (instead of generating the output on the server).
+
+Normally, this will apply to all shortcodes, except `[geoip_detect2_get_current_source_description]` and `[geoip_detect2_get_external_ip_adress]` (because AJAX doesn't make sense there) and except `[geoip_detect2_show_if]` and `[geoip_detect2_hide_if]` (because they are not implemented yet). 
+
+Examples:
+
+`[geoip_detect2_countries mycountry default:US]`
+
+The shortcodes don't need to be changed. The Contact Form 7 shortcodes also work in AJAX.
+
+`[geoip_detect2 property="country" lang="de" default="No country detected" ajax="1"]`
+
+Execute this shortcode as AJAX even if the option `Resolve shortcodes (via AJAX)` is disabled. The options `Enable AJAX endpoint` still needs to be enabled.
+
+`[geoip_detect2_countries name="mycountry" ajax="0"]`
+
+Generate a countries select with the current country selected in the HTML (no AJAX), even if the option `Resolve shortcodes (via AJAX)` is enabled.

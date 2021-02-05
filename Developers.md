@@ -33,17 +33,24 @@ After each commit that is uploaded to the repo, Travis executes all tests. (So i
 
 If you want to execute them locally:
 
+```sh
+composer install --dev
+composer test
 ```
-phpunit
-```
+
 It should show something like that at the end of the output:
 
 ```
-OK, but incomplete, skipped, or risky tests!
-Tests: 160, Assertions: 5384, Risky: 5.
+OK (165 tests, 5434 assertions)
 ```
 
-### Installing the Wordpress Unit Test environment
+(The unit tests don't run on PHP 8 yet because this would require phpunit 8, but the wordpress test suite is not compatible to PHPunit 8 yet ... https://core.trac.wordpress.org/ticket/46149)
+
+
+### Installing the Wordpress Unit Test environment (Old method)
+
+For local testing, this method still works:
+Here is the documentation helping you to (set up the unit test environment)[https://make.wordpress.org/cli/handbook/misc/plugin-unit-tests/#running-tests-locally]
 
 If you get an error:
 ```
@@ -60,8 +67,6 @@ export WP_CORE_DIR='/dir/to/wordpress-dev-folder/'
 ```sh
 bash bin/install-wp-tests.sh wordpress_test root '' localhost latest
 ```
-
-Here is the documentation helping you to (set up the unit test environment)[https://make.wordpress.org/cli/handbook/misc/plugin-unit-tests/#running-tests-locally]
 
 ## JS / Ajax Mode
 

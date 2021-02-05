@@ -27,6 +27,7 @@ Examples:
 `[geoip_detect2_get_current_source_description]` -> 
 
 Print a human-readable label of the currently chosen source.
+(This shortcode will always be executed on the server, no AJAX mode available.)
 
 ### Get detected client ip
 (since 2.5.2)
@@ -40,7 +41,8 @@ IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if t
 
 `[geoip_detect2_get_external_ip_adress]` -> 173.194.116.196
 
-This will always be the IPv4 address.
+This will be the IPv4 address of the server.
+(This shortcode will always be executed on the server, no AJAX mode available.)
 
 ### Create a select input with all countries
 (since 2.6.0)
