@@ -139,11 +139,12 @@ If you have enabled the option `Add a country-specific CSS class to the <body>-T
 If this option is enabled, the shortcodes will generate HTML contains placeholder tags (span) that are filled via the helper JS functions of the plugin (instead of generating the output on the server).
 
 Normally, this will apply to all shortcodes, except `[geoip_detect2_get_current_source_description]` and `[geoip_detect2_get_external_ip_adress]` (because AJAX doesn't make sense there)
-Examples:
+
+## Examples:
 
 `[geoip_detect2_countries mycountry default:US]`
 
-The shortcodes don't need to be changed. The Contact Form 7 shortcodes also work in AJAX.
+The shortcodes don't need to be changed. The Contact Form 7 shortcodes also work with AJAX mode.
 
 `[geoip_detect2 property="country" lang="de" default="No country detected" ajax="1"]`
 
