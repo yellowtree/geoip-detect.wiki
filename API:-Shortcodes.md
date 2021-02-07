@@ -120,11 +120,12 @@ An invisible text input containing the postal code.
 
 `geoip_detect2_show_if` does exactly the contrary of `geoip_detect2_hide_if` - so use the name that feels more natural to your use case.
 
-- All conditions are combined with AND.
+- All conditions are combined with AND (by default)
 - All conditions can take various possible values (OR) seperated by comma (,)
 - All conditions can be given as [ISO-Code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements), full name or GeonamesId
 - WARNING: These shortcodes cannot be nested. (You cannot nest shortcodes of the same name in Wordpress.) Instead, split it into several shortcode blocks or combine the conditions in one shortcode.
-- WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris".
+- WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris". Instead, you can use the [geonameId](https://www.ip2location.com/free/geoname-id) of the city.
+- Conditions can either be combined by AND or OR. It is not possible to write this condition within a shortcode: (city = Berlin AND country = Germany) OR country = France
 
 Examples:
 
@@ -149,10 +150,14 @@ TEXT will be hidden if the user is in France, except if he lives in Paris or Lyo
 TEXT will be shown if the user is living in the Timezone Europe/Berlin. `property` can take any property name.
 
 ```
-[geoip_detect2_show_if property="country.isInEuropeanUnion" property_value="true"]TEXT
-[/geoip_detect2_show_if]
+[geoip_detect2_show_if property="country.isInEuropeanUnion" property_value="true"] TEXT [/geoip_detect2_show_if]
 ```
 Show TEXT if the visitor is in the european union
+
+```
+[geoip_detect2_show_if city="Berlin" operator="or" country="France"] TEXT [/geoip_detect2_show_if]
+```
+Show TEXT if the visitor is from Berlin OR France (since 4.0.0)
 
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
 
@@ -161,6 +166,8 @@ Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivi
 Other attribute names: `property` and `property_value` (or exclusive: `not_property_value`)
 
 The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
+
+The attribute `operator` can be "AND" or "OR" (since 4.0.0)
 
 ### Add a flag of the visitor's country
 (since 2.13.0)
