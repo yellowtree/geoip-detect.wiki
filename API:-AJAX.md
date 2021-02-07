@@ -128,9 +128,13 @@ if (in_array($server_request, $whitelist)) {
 
 # Country-specific CSS class for the <body>-Tag
 
+(Since 3.3.0)
+
 If you have enabled the option `Add a country-specific CSS class to the <body>-Tag.`, enabling AJAX mode and Frontend JS will add these CSS classes via AJAX as well.
 
 # Resolve shortcodes (via AJAX)
+
+(Since 4.0.0)
 
 If this option is enabled, the shortcodes will generate HTML contains placeholder tags (span) that are filled via the helper JS functions of the plugin (instead of generating the output on the server).
 
