@@ -84,16 +84,17 @@ Original data array that the Web-API (such as hostinfo or ipstack) had returned.
 # List of all property names
 
 The record can be accessed in PHP, in the Wordpress shortcodes and in AJAX. 
-(Before 4.0.0, JS syntax was `country.is_in_european_union` instead of `country.isInEuropeanUnion`. Now, both are valid.)
 
 **Note:** Not all properties might be filled (depending on the data source you use and the information available for the requested IP). You can use the backend lookup function to see a more realistic set of properties, and their PHP/Shortcode/JS syntax.
+
+(Before 4.0.0, JS syntax was `country.is_in_european_union` instead of `country.isInEuropeanUnion`. Now, both are valid.)
 
 ```
 continent
 continent.code
 continent.name
 continent.names.{lang, e.g. en}
-continent.geoname_id
+continent.geonameId
 
 country
 country.confidence
