@@ -4,6 +4,8 @@ So it would be great if you can install the beta version in your development ins
 
 ## Installation
 
+Using the Github Updater, the beta releases also appear in the plugin update screen of your wordpress install. This is recommended for Beta-Testers. If you only want to install a certain beta once, then continue with stable version, use the FTP method instead.
+
 ### Github Updater Method
 
 1. Install [Github Updater](https://github.com/afragen/github-updater/releases/latest)
@@ -16,7 +18,7 @@ So it would be great if you can install the beta version in your development ins
 
 If you want to switch back to the stable version of the plugin, you can switch back the branch to `master`.
 
-### FTP Method
+### Alternatively: FTP Method
 
 1. Download the beta version of the plugin here: [Download](https://github.com/yellowtree/geoip-detect/archive/beta.zip)
 2. Unpack the content of the file `geoip-detect-beta.zip` and upload the folder (`geoip-detect-develop`) via FTP into /wp-content/plugins
