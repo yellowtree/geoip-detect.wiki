@@ -1,4 +1,4 @@
-(in BETA since 2.11.0. Discuss improvements [here](https://github.com/yellowtree/geoip-detect/issues/60) and/or send in Pull Requests ...)
+You are using a site cache? This is what AJAX mode is made for. It needs to be enabled in the options.
 
 If the cached HTML is geo-independent, yet it should be customized depending on the geo-data, then now you can use this AJAX call to figure out the user's location. You can then use this information to show/hide content, inject the country name into a field, redirect to a different page, etc.
 
@@ -35,16 +35,11 @@ var error = record.extra && record.extra.error;
 
 # Frontend JS (helper functions)
 
-(**BETA WARNING:** This API might change. Watch the changelog.) 
-
-This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or, if you only need this JS on some sites, enqueue the JS file manually:
-
-```php
-wp_enqueue_script('geoip-detect-js');
-```
+This JS provides an JS API to access the data returned by the JSON Endpoint. Enable the option `Add JS to make the access to the AJAX endpoint easier.` or [enqueue the JS file manually](API-Usage-Examples#ajax-enqueue-the-js-file-manually)
 
 ```js
 // Example to show JS usage
+// This example assmues that jQuery is available on your frontend - jQuery is not required for the JS code of the plugin
 
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
@@ -85,7 +80,6 @@ jQuery(document).ready(function($) {
 });
 ```
 
-
 ```html
 Continent: <span class="geo-continent"></span><br>
 Country (de): <span class="geo-country"></span><br>
@@ -97,3 +91,65 @@ Error: <span class="geo-error"></span><br>
 
 Country (en): <span class="geo-country-2"></span><br>
 ```
+
+By default, the result is cached in a browser cookie so that subsequent visits by the same visit will not issue a new AJAX request. You can configure this behaviour in your theme's `function.php` like this:
+
+```php
+add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
+    $data['cookie_name'] = ''; // Disable cookies completely
+    // or $data['cookie_duration_in_days'] = 14 // How long the cookie is valid, default is 1 (day)
+    return $data;
+});
+```
+
+### Enqueue the JS file manually
+
+If you only need this JS on some sites, enqueue the JS file manually and uncheck the option `Add JS to make the access to the AJAX endpoint easier.`.
+
+You can add the shortcode `[geoip_detect2_enqueue_javascript]` (since 3.3.0) on the pages/posts where you have geo-dependent content. 
+
+Or, if you need a more general solution:
+
+```php
+$whitelist = [
+	'/' /* home */,
+	'/some/query/',
+	'/other/page/'
+];
+
+$server_request = $_SERVER['REQUEST_URI'];
+// Comment this line if you also want to match GET parameters like /path/?page=34
+$server_request = parse_url($server_request, PHP_URL_PATH);
+
+if (in_array($server_request, $whitelist)) {
+	geoip_detect2_enqueue_javascript();
+}
+```
+
+# Country-specific CSS class for the <body>-Tag
+
+(Since 3.3.0)
+
+If you have enabled the option `Add a country-specific CSS class to the <body>-Tag.`, enabling AJAX mode and Frontend JS will add these CSS classes via AJAX as well.
+
+# Resolve shortcodes (via AJAX)
+
+(Since 4.0.0)
+
+If this option is enabled, the shortcodes will generate HTML contains placeholder tags (span) that are filled via the helper JS functions of the plugin (instead of generating the output on the server).
+
+Normally, this will apply to all shortcodes, except `[geoip_detect2_get_current_source_description]` and `[geoip_detect2_get_external_ip_adress]` (because AJAX doesn't make sense there)
+
+## Examples:
+
+`[geoip_detect2_countries mycountry default:US]`
+
+The shortcodes don't need to be changed. The Contact Form 7 shortcodes also work with AJAX mode.
+
+`[geoip_detect2 property="country" lang="de" default="No country detected" ajax="1"]`
+
+Execute this shortcode as AJAX even if the option `Resolve shortcodes (via AJAX)` is disabled. The options `Enable AJAX endpoint` still needs to be enabled.
+
+`[geoip_detect2_countries name="mycountry" ajax="0"]`
+
+Generate a countries select with the current country selected in the HTML (no AJAX), even if the option `Resolve shortcodes (via AJAX)` is enabled.

@@ -1,3 +1,7 @@
+## Something doesn't work. What can I do?
+
+See [[Troubleshooting]].
+
 ## Technically speaking, how could I verify if my visitor comes from Germany?
 
 Put this code somewhere in your template files:
@@ -43,11 +47,13 @@ Each source has its advantages and disadvantages:
 |                                           |    Cost   |  Precision | Performance | Registration |
 | ----------------------------------------- | :-------: | :--------: | :---------: | :----------: |
 | HostIP.info                               |   Free    |  Low       | Low (Web-API) | No         |
+| DB-IP IP to City Lite                     |   Free (attribution requrired)    |  Medium    | High (File) | No         |
 | Maxmind GeoIP2 Lite City/Country database |   Free    |  Medium    | High (File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
 | Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
 | Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
 | ipstack                                   |  free/not so high (paid per lookup query, so good for low traffic/use)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
 
+* If you choose "DB-IP", you must include a link back to DB-IP.com on pages that display or use results from the database. 
 * If you choose "automatic" and enter the account's license key, this plugin will install "Maxmind GeoIP2 Lite City" and update it weekly. This is the easiest option.
 * If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
 * If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup which is bad if you have to comply to GDPR.
@@ -72,7 +78,7 @@ In general, no. Read the information by Maxmind:
 * [Site Licence Overview](https://www.maxmind.com/en/site-license-overview) 
 * Details: [End User Licence Agreement](https://www.maxmind.com/en/end-user-license-agreement#internal-restricted-business-purposes)
 
-(This changed on Dec 30, 2019. Before, the databases were licenced "Creative Commons ShareAlike-Attribution" - this is not the case anymore.)
+(This changed on Dec 30, 2019. Before, the databases were licensed "Creative Commons ShareAlike-Attribution" - this is not the case anymore.)
 
 ## Does this plugin work in a WordPress MultiSite-Network environment?
 
@@ -97,6 +103,22 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
 
 4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal.
 
+## What does "Privacy Exclusions" mean?
+
+Due to the California Consumer Privacy Act (CCPA), Maxmind has created an EULA that makes it mandatory for those who use their data to check if the IPs they are looking up are on a certain blacklist. This is done automatically by the plugin:
+
+1. Once a day, the plugin gets a list of blacklisted IPs from the servers of Maxmind. Your Accound Id and Licence Key from Maxmind is needed for this.
+2. On every lookup, the plugin checks locally if the IP is on that blacklist - and if so, it does not return any data from the database. `$record->extra->error` then has the message: "This IP has no informations attached by request of the IP owner (Reason: ccpa_do_not_sell)."
+3. Some time later, at the next update of the Maxmind database, Maxmind will have removed the information attached to the IP from the database.
+
+You can choose to disable that behavior.
+
+```php 
+// Make sure you are compliant to the EULA in a different way!
+add_filter('geoip_detect2_maxmind_ccpa_do_update', '__return_false');
+add_filter('geoip_detect2_maxmind_ccpa_enabled',   '__return_false');
+```
+
 ## What do you mean by "This plugin is charity-ware"?
 
 I have decided against trying to make this plugin profitable. Also, the work project I have been developing this for is long finished. If you want to encourage me to keep on maintaining this, and say "thank you for your work", please consider donating for this charity:
@@ -104,3 +126,11 @@ I have decided against trying to make this plugin profitable. Also, the work pro
 [Youth With A Mission, Hainichen, Germany](http://www.jmem-hainichen.de/homepage) is a Christian non-profit organisation whose main aim is to strengthen the value of family in society.
 
 [Paypal Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BSYUZHS8FH3CL)
+
+## How can I test that my geoip-implementation works?
+You can use a VPN provider to get an IP in your desired country and test using that output. 
+Alternatively, you can use tools dedicated for Geo-IP testing such as [GeoScreenshot](https://www.geoscreenshot.com/)
+
+## How can I install a beta version of this plugin?
+
+See [[Beta Testing]].

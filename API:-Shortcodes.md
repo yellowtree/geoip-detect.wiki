@@ -1,4 +1,4 @@
-### GeoIP Information
+### Geolocation Information
 
 Examples:
 
@@ -27,6 +27,7 @@ Examples:
 `[geoip_detect2_get_current_source_description]` -> 
 
 Print a human-readable label of the currently chosen source.
+(This shortcode will always be executed on the server, no AJAX mode available.)
 
 ### Get detected client ip
 (since 2.5.2)
@@ -40,7 +41,8 @@ IPv4 or IPv6-Adress of the client. This takes reverse proxies into account, if t
 
 `[geoip_detect2_get_external_ip_adress]` -> 173.194.116.196
 
-This will always be the IPv4 address.
+This will be the IPv4 address of the server.
+(This shortcode will always be executed on the server, no AJAX mode available.)
 
 ### Create a select input with all countries
 (since 2.6.0)
@@ -56,6 +58,11 @@ As above, with CSS id "#id" and class ".class"
 `[geoip_detect2_countries_select name="mycountry" include_blank="true"]`<br>
 Country names are in the current site language. User can also choose '---' for no country at all.
 
+`[geoip_detect2_countries name="mycountry" flag="true" tel="true"]`
+(since 3.0.5)<br>
+Country names have a UTF-8 flag in front of the country name, and the (+1) internation phone code after it <br>
+(In Windows, there are no flags, ISO-Country codes instead. This is a design choice by Windows.)
+
 `[geoip_detect2_countries_select name="mycountry" selected="US"]`<br>
 "United States" is preselected, there is no visitor IP detection going on here
 
@@ -67,9 +74,12 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $id CSS Id of element
 @param string $class CSS Class of element
 @param string $lang Language(s) (optional. If not set, current site language is used.)
-@param string $selected Which country to select by default (2-letter ISO code.) (optional. If not set, the country will be detected by client ip.)
+@param string $selected Which country to select by default (2-letter ISO-Code.) (optional. If not set, the country will be detected by client ip.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
+@param bool   $flag          If a flag should be added before the country name
+@param bool   $tel           If the international code should be added after the country name
+
 ```
 
 
@@ -88,12 +98,16 @@ A text input that has the detetected city as default (with CSS id "#id" and clas
 `[geoip_detect2_text_input name="city" property="city" lang="fr" id="id" class="class" default="Paris"]`<br>
 As above, but in case the city is unknown, use "Paris"
 
+`[geoip_detect2_text_input name="postal" property="postal.code" type="hidden"]`<br>
+An invisible text input containing the postal code. 
+
 ```
 @param string $property Maxmind property string (e.g. "city" or "postal.code")
 @param string $name Name of the form element
 @param bool   $required If the field is required or not
 @param string $id CSS Id of element
 @param string $class CSS Class of element
+@param string $type HTML input type of element ("text" by default) (@since 3.1.2)
 @param string $lang Language(s) (optional. If not set, current site language is used.)
 @param string $default 		Default Value that will be used if country cannot be detected (optional)
 @param bool 	 $skip_cache
@@ -106,11 +120,12 @@ As above, but in case the city is unknown, use "Paris"
 
 `geoip_detect2_show_if` does exactly the contrary of `geoip_detect2_hide_if` - so use the name that feels more natural to your use case.
 
-- All conditions are combined with AND.
+- All conditions are combined with AND (by default)
 - All conditions can take various possible values (OR) seperated by comma (,)
-- All conditions can be given as Iso-Code, full name or GeonamesId
+- All conditions can be given as [ISO-Code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements), full name or GeonamesId
 - WARNING: These shortcodes cannot be nested. (You cannot nest shortcodes of the same name in Wordpress.) Instead, split it into several shortcode blocks or combine the conditions in one shortcode.
-- WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris".
+- WARNING: City names can be ambigous. For example: In the US, there are many cities called "Paris". Instead, you can use the [geonameId](https://www.ip2location.com/free/geoname-id) of the city.
+- Conditions can either be combined by AND or OR. It is not possible to write this condition within a shortcode: (city = Berlin AND country = Germany) OR country = France
 
 Examples:
 
@@ -134,13 +149,25 @@ TEXT will be hidden if the user is in France, except if he lives in Paris or Lyo
 ```
 TEXT will be shown if the user is living in the Timezone Europe/Berlin. `property` can take any property name.
 
+```
+[geoip_detect2_show_if property="country.isInEuropeanUnion" property_value="true"] TEXT [/geoip_detect2_show_if]
+```
+Show TEXT if the visitor is in the european union
+
+```
+[geoip_detect2_show_if city="Berlin" operator="or" country="France"] TEXT [/geoip_detect2_show_if]
+```
+Show TEXT if the visitor is from Berlin OR France (since 4.0.0)
+
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
 
 Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivision`/`not_region`/`not_state` (those are aliased, choose any), `not_city`
 
-Custom attribute name: `property` and `property_value` (or exclusive: `not_property_value`)
+Other attribute names: `property` and `property_value` (or exclusive: `not_property_value`)
 
 The attributes `lang` and `skip_cache` work as in `[geoip_detect2 ...]`
+
+The attribute `operator` can be "AND" or "OR" (since 4.0.0)
 
 ### Add a flag of the visitor's country
 (since 2.13.0)
@@ -171,6 +198,15 @@ If you want to style all flags:
 ```css
 .flag-icon { margin-top: 4px !important; }
 ```
+
+### AJAX Mode:
+(since 3.3.0)
+
+```
+[geoip_detect2_enqueue_javascript]
+```
+
+Enqueue the helper JS for this page only. Useful if only that page(s) depend use the geo-API.
 
 ### Where can I use these shortcodes?
 
