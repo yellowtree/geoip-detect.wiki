@@ -102,6 +102,23 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
 });
 ```
 
+### Storing data that overrides detected data
+(Since 4.0.0)
+
+It is best practise to give the user the option to override the geo-detected data, for example when showing different currencies in different countries. 
+This how you can set a new record manually in JavaScript:
+
+```js
+new_record = { country: { iso_code: 'en' }}; // Specify all properties that you will later use in your code, as e.g. the country name is not added automatically.
+store_this_decision_for_n_days = 1;
+geoip_detect.set_override(new_record, store_this_decision_for_n_days);
+```
+
+If you want to undo this override, simply call `geoip_detect.remove_override()`. 
+
+(If you want to remove all overrides server-side, the easiest method to do this is renaming the cookie name.)
+
+
 ### Enqueue the JS file manually
 
 If you only need this JS on some sites, enqueue the JS file manually and uncheck the option `Add JS to make the access to the AJAX endpoint easier.`.
