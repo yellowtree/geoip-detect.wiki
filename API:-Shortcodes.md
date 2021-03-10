@@ -159,6 +159,12 @@ Show TEXT if the visitor is in the european union
 ```
 Show TEXT if the visitor is from Berlin OR France (since 4.0.0)
 
+```
+[geoip_detect2_show_if city="Berlin"]TEXT[else]OTHER[/geoip_detect2_show_if]
+```
+Show TEXT if the visitor is from Berlin, otherwise show OTHER (since 4.1.0)
+
+
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
 
 Exclusive attributes: `not_continent`, `not_country`, `not_most_specific_subdivision`/`not_region`/`not_state` (those are aliased, choose any), `not_city`
