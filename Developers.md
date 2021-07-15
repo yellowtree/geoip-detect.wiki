@@ -46,7 +46,6 @@ OK (165 tests, 5434 assertions)
 
 (The unit tests don't run on PHP 8 yet because this would require phpunit 8, but the wordpress test suite is not compatible to PHPunit 8 yet ... https://core.trac.wordpress.org/ticket/46149)
 
-
 ### Installing the Wordpress Unit Test environment (Old method)
 
 For local testing, this method still works:
@@ -93,6 +92,14 @@ git add js
 ```
 
 Then you can commit your changes.
+
+### Jest Unit Tests
+
+After setting up the JS dev environment (see above), simply run:
+
+```
+yarn test
+```
 
 ## Composer
 
