@@ -76,3 +76,16 @@ Data from: [geoip_detect2_get_current_source_description]
 ```
 
 Result: same as above.
+
+You can print any property name that your data source allows (since 4.2.0), e.g.
+```
+Country Flag: [geoip_detect2_property_extra__flag]
+Country Iso Code: [geoip_detect2_property_country__iso_code]
+Country Iso 3 Code: [geoip_detect2_property_extra__country_iso_code_3]
+3-letter currency code: [geoip_detect2_property_extra__currency_code]
+```
+
+As you might have guessed, you can use the [property names](https://github.com/yellowtree/geoip-detect/wiki/Record-Properties) by:
+
+* Replacing `.` by 2 underscores
+* Reformatting `geonameId` (pascalCase) to `geoname_id` (underscore_case)
