@@ -44,11 +44,9 @@ It should show something like that at the end of the output:
 OK (165 tests, 5434 assertions)
 ```
 
-(The unit tests don't run on PHP 8 yet because this would require phpunit 8, but the wordpress test suite is not compatible to PHPunit 8 yet ... https://core.trac.wordpress.org/ticket/46149)
-
 ### Installing the Wordpress Unit Test environment (Old method)
 
-For local testing, this method still works:
+For local testing, this method should still work:
 Here is the documentation helping you to (set up the unit test environment)[https://make.wordpress.org/cli/handbook/misc/plugin-unit-tests/#running-tests-locally]
 
 If you get an error:
@@ -84,11 +82,6 @@ yarn start
 Then run this command to create a production version of the final JS:
 ```
 yarn build
-```
-
-Because yarn versions the JS files it create in its file name, `git status` in will show that in js/dist some files were deleted, others were created. So add these changes:
-```
-git add js
 ```
 
 Then you can commit your changes.
