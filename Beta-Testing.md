@@ -8,6 +8,7 @@ Using the Github Updater, the beta releases also appear in the plugin update scr
 
 ### Github Updater Method
 
+(Note - this method is deprecated as it would require the paid PRO version of the Github Updater plugin, or using version 9.9.10 or so)
 1. Install [Github Updater](https://github.com/afragen/github-updater/releases/latest)
 2. Unpack the content of the ZIP file and upload the folder (`github-updater`) via FTP into /wp-content/plugins
 3. In the Wordpress backend, activate the Plugin `Github Updater`
