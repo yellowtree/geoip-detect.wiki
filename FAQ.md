@@ -51,7 +51,7 @@ Each source has its advantages and disadvantages:
 | Maxmind GeoIP2 Lite City/Country database |   Free    |  Medium    | High (File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
 | Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
 | Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query)   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
-| [ipstack](https://ipstack.com/)                                   |  [free/not so high](https://ipstack.com/product) (paid per lookup query)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
+| [ipstack](https://ipstack.com/)                                   |  [free/not so high](https://ipstack.com/product) (paid monthly)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
 
 * If you choose "DB-IP", you must include a link back to DB-IP.com on pages that display or use results from the database. 
 * If you choose "automatic" and enter the account's license key, this plugin will install "Maxmind GeoIP2 Lite City" and update it weekly. This is the easiest option.

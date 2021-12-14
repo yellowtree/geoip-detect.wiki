@@ -30,6 +30,9 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $include_blank If this value exists, a empty value will be prepended ('---', i.e. no country) (optional)
 @param bool   $flag          If a flag should be added before the country name (In Windows, there are no flags, ISO-Country codes instead. This is a design choice by Windows.)
 @param bool   $tel           If the international code should be added after the country name
+@param bool   $ajax          1: Execute this shortcode as AJAX | 0: Execute this shortcode on the server | Unset: Use the global settings (execute as AJAX if both 'AJAX' and 'Resolve shortcodes (via Ajax)' are enabled)
+@param bool   $autosave      1: In Ajax mode, when the user changes the country, save his choice in his browser. (optional, Ajax mode only)
+
 ```
 
 ### Create a text input that is prefilled with a geodetected property

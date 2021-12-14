@@ -69,6 +69,9 @@ Country names have a UTF-8 flag in front of the country name, and the (+1) inter
 `[geoip_detect2_countries_select name="mycountry" default="US"]`<br>
 Visitor's country is preselected, but in case the country is unknown, use "United States"
 
+`[geoip_detect2_countries_select name="mycountry" autosave="1"]`<br>
+Visitor's country is preselected, and when the visitor changes the selected value, the selected value is stored in the browser for future requests. All AJAX shortcodes on the same page and the body CSS classes will update accordingly without a full HTTP site reload. (Since 4.3.0)
+
 ```
 @param string $name Name of the form element
 @param string $id CSS Id of element
@@ -79,7 +82,8 @@ Visitor's country is preselected, but in case the country is unknown, use "Unite
 @param string $include_blank If this value contains 'true', a empty value will be prepended ('---', i.e. no country) (optional)
 @param bool   $flag          If a flag should be added before the country name
 @param bool   $tel           If the international code should be added after the country name
-
+@param bool   $ajax          1: Execute this shortcode as AJAX | 0: Execute this shortcode on the server | Unset: Use the global settings (execute as AJAX if both 'AJAX' and 'Resolve shortcodes (via Ajax)' are enabled)
+@param bool   $autosave      1: In Ajax mode, when the user changes the country, save his choice in his browser. (optional, Ajax mode only)
 ```
 
 
@@ -113,6 +117,8 @@ An invisible text input containing the postal code.
 @param bool 	 $skip_cache
 @param string $ip
 @param string $placeholder
+@param bool   $ajax          1: Execute this shortcode as AJAX | 0: Execute this shortcode on the server | Unset: Use the global settings (execute as AJAX if both 'AJAX' and 'Resolve shortcodes (via Ajax)' are enabled)
+@param bool   $autosave      1: In Ajax mode, when the user changes the country, save his choice in his browser. (optional, Ajax mode only)
 ```
 
 ### Show or hide content depending on the location
@@ -163,6 +169,11 @@ Show TEXT if the visitor is from Berlin OR France (since 4.0.0)
 [geoip_detect2_show_if city="Berlin"]TEXT[else]OTHER[/geoip_detect2_show_if]
 ```
 Show TEXT if the visitor is from Berlin, otherwise show OTHER (since 4.1.0)
+
+```
+[geoip_detect2_show_if country=""]NO COUNTRY[/geoip_detect2_show_if]
+```
+Show NO COUNTRY if no country was detected (since 4.3.0)
 
 
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`

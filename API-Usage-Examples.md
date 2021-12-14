@@ -390,3 +390,26 @@ add_action('plugins_loaded', function() {
     }
 });
 ```
+
+### Country selector that can be overridden by the user
+
+Since 4.3.0, when the property `autosave` is enabled in AJAX mode, the user selection of another is also being saved as a cookie. Thus, the plugin will detect a sensible default, but the user can override this selection. 
+
+NOTE: A country selector is not the same as a language selector!
+
+```html
+<p>Select your country: [geoip_detect2_countries_select name="mycountry" autosave="1" list="it,cz,blank_Other_countries" default=""]</p>
+[geoip_detect2_show_if country="It"] <p>
+Content for Italia
+</p>[/geoip_detect2_show_if]
+[geoip_detect2_show_if country="cz"] <p>
+Content for Czech
+</p>[/geoip_detect2_show_if]
+[geoip_detect2_show_if country=""] <p>
+Content for other countries
+</p>[/geoip_detect2_show_if]
+
+<p>(Debug: Current saved country is: <b>[geoip_detect2 property="country"]</b> / ISO: <b>[geoip_detect2 property="country.isoCode"] </b>)</p>
+<p>Override (from Autosave or manual) active? <b>[geoip_detect2_show_if property="extra.override" property_value="1"]Yes[else]No[/geoip_detect2_show_if]</b></p>
+<p><a href="#" onclick="geoip_detect.remove_override(); return false;">Reset override</a></p>
+```
