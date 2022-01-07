@@ -393,7 +393,7 @@ add_action('plugins_loaded', function() {
 
 ### Country selector that can be overridden by the user
 
-Since 4.3.0, when the property `autosave` is enabled in AJAX mode, the user selection of another is also being saved as a cookie. Thus, the plugin will detect a sensible default, but the user can override this selection. 
+Since 5.0.0, when the property `autosave` is enabled in AJAX mode, the user selection of another is also being saved as a cookie. Thus, the plugin will detect a sensible default, but the user can override this selection. 
 
 NOTE: A country selector is not the same as a language selector!
 

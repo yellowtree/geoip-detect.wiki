@@ -70,7 +70,7 @@ Country names have a UTF-8 flag in front of the country name, and the (+1) inter
 Visitor's country is preselected, but in case the country is unknown, use "United States"
 
 `[geoip_detect2_countries_select name="mycountry" autosave="1"]`<br>
-Visitor's country is preselected, and when the visitor changes the selected value, the selected value is stored in the browser for future requests. All AJAX shortcodes on the same page and the body CSS classes will update accordingly without a full HTTP site reload. (Since 4.3.0)
+Visitor's country is preselected, and when the visitor changes the selected value, the selected value is stored in the browser for future requests. All AJAX shortcodes on the same page and the body CSS classes will update accordingly without a full HTTP site reload. (Since 5.0.0)
 
 ```
 @param string $name Name of the form element
@@ -173,7 +173,7 @@ Show TEXT if the visitor is from Berlin, otherwise show OTHER (since 4.1.0)
 ```
 [geoip_detect2_show_if country=""]NO COUNTRY[/geoip_detect2_show_if]
 ```
-Show NO COUNTRY if no country was detected (since 4.3.0)
+Show NO COUNTRY if no country was detected (since 5.0.0)
 
 
 Possible attribute names:  `continent`, `country`, `most_specific_subdivision`/`region`/`state` (those are aliased, choose any), `city`
