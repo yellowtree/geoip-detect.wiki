@@ -21,6 +21,8 @@ Country names have a UTF-8 flag (or ISO-Code) in front of the country name, and 
 `[geoip_detect2_countries mycountry default:US]`<br>
 Visitor's country is preselected, but in case the country is unknown, use "United States"
 
+`[geoip_detect2_countries mycountry autosave]`
+Visitor's country is preselected, but when the visitor changes the country, his choice is saved in his browser (in AJAX-mode only) 
 
 ```
 @param string $id CSS Id of element

@@ -399,13 +399,13 @@ NOTE: A country selector is not the same as a language selector!
 
 ```html
 <p>Select your country: [geoip_detect2_countries_select name="mycountry" autosave="1" list="it,cz,blank_Other_countries" default=""]</p>
-[geoip_detect2_show_if country="It"] <p>
+[geoip_detect2_show_if country="it"] <p>
 Content for Italia
 </p>[/geoip_detect2_show_if]
 [geoip_detect2_show_if country="cz"] <p>
 Content for Czech
 </p>[/geoip_detect2_show_if]
-[geoip_detect2_show_if country=""] <p>
+[geoip_detect2_show_if not_country="cz,it"] <p>
 Content for other countries
 </p>[/geoip_detect2_show_if]
 
