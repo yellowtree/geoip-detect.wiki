@@ -110,14 +110,23 @@ This how you can set a new record manually in JavaScript:
 
 ```js
 new_record = { country: { iso_code: 'en' }}; // Specify all properties that you will later use in your code, as e.g. the country name is not added automatically.
-store_this_decision_for_n_days = 1;
-geoip_detect.set_override(new_record, store_this_decision_for_n_days);
+geoip_detect.set_override(new_record, { duration_in_days: 1 });
+// Old Syntax before 5.0.0: geoip_detect.set_override(new_record, 1);
+
+// If you want to override only one property, merging it with the current record (since 5.1.0):
+geoip_detect.set_override_with_merge('country.iso_code', 'en', { duration_in_days: 1 });
 ```
 
 If you want to undo this override, simply call `geoip_detect.remove_override()`. 
 
 (If you want to remove all overrides server-side, the easiest method to do this is renaming the cookie name.)
 
+Since 5.0.0, calling `set_override` or `set_override_with_merge` by default re-evaluates all AJAX shortcodes on that page. This behavior can be turned off:
+
+```js
+geoip_detect.set_override(new_record, { duration_in_days: 1, reevaluate: false });
+geoip_detect.set_override_with_merge('country.iso_code', 'en', { duration_in_days: 1, reevaluate: false });
+```
 
 ### Enqueue the JS file manually
 
