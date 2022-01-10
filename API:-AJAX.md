@@ -39,7 +39,7 @@ This JS provides an JS API to access the data returned by the JSON Endpoint. Ena
 
 ```js
 // Example to show JS usage
-// This example assmues that jQuery is available on your frontend - jQuery is not required for the JS code of the plugin
+// This example assumes that jQuery is available on your frontend - jQuery is not required for the JS code of the plugin
 
 jQuery(document).ready(function($) {
   geoip_detect.get_info().then(function(record) {
