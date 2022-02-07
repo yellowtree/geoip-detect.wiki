@@ -197,7 +197,7 @@ $distance = haversineGreatCircleDistance($location['lat'], $location['lon'], $my
 if (function_exists('geoip_detect2_get_info_from_current_ip')) {
 	$record = geoip_detect2_get_info_from_current_ip();
 	if ($record->country->isoCode == 'DE') {
-		$record = geoip_detect2_get_info_from_current_ip(null, array('source' => 'precise'));
+		$record = geoip_detect2_get_info_from_current_ip(null, [ 'source' => 'precise' ]);
 	}
 } else {
 	echo '<!-- Warning: The plugin Geolocation IP Detection is not active. -->';
@@ -221,7 +221,7 @@ In this way, you can look up the translated names of a country and its continent
  */
 function get_info_from_country($iso_code) {
 	if (!function_exists('geoip_detect2_get_info_from_current_ip'))
-		return array();
+		return [  ];
 
 	$countryInfo = new \YellowTree\GeoipDetect\Geonames\CountryInformation;
 	$data = $countryInfo->getInformationAboutCountry($iso_code);
@@ -236,7 +236,7 @@ function get_info_from_country($iso_code) {
 ```php
 function geoip_detect_enqueue_select2_jquery() {
     wp_enqueue_style( 'select2css', 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css' );
-    wp_enqueue_script( 'select2', 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js', array( 'jquery' ) );
+    wp_enqueue_script( 'select2', 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js', [  'jquery'  ] );
 }
 add_action( 'wp_enqueue_scripts', 'geoip_detect_enqueue_select2_jquery' );
 

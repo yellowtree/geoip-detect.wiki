@@ -1,5 +1,15 @@
 *Here is a list of common problems and how to debug them.*
 
+## General
+
+Add the following line to your `/wp-config.php`:
+
+```php
+define('GEOIP_DETECT_DEBUG', true);
+```
+
+This will enable more warnings that might be useful for debugging purposes.
+
 ## Q0: Country X is detected for my IP, but I know country Y is correct?
 
 This can be because of one of these 3 common problems:

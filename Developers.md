@@ -29,40 +29,18 @@ However, more and more also non-coders are using this plugin. That's ok, as it c
 
 ## Phpunit tests
 
-After each commit that is uploaded to the repo, Travis executes all tests. (So if it is too complicated for you too install all this, just create the pull request and wait for the travis tests to execute.)
+After each commit that is uploaded to the repo, Travis executes all tests. (So if it is too complicated for you too install this locally, just create the pull request and wait for the travis tests to execute.)
 
 If you want to execute them locally:
 
-```sh
-composer install --dev
-composer test
-```
+* Create a database with name, user and password called 'geoip_detect_phpunit' (or set the environment variables WP_DB_NAME, WP_DB_USER, WP_DB_PASS)
+* Execute `composer test-install` once
+* Each time you want to run the unit tests, execute `composer test`
 
 It should show something like that at the end of the output:
 
 ```
 OK (165 tests, 5434 assertions)
-```
-
-### Installing the Wordpress Unit Test environment (Old method)
-
-For local testing, this method should still work:
-Here is the documentation helping you to (set up the unit test environment)[https://make.wordpress.org/cli/handbook/misc/plugin-unit-tests/#running-tests-locally]
-
-If you get an error:
-```
-Could not find /includes/functions.php, have you run bin/install-wp-tests.sh ?
-```
-Or a database connection error 
-
-* (Optional but recommeded): Add the following lines in your `.bashrc`:
-```sh
-export WP_TESTS_DIR='/dir/to/wordpress-dev-folder/wp-unit-tests'
-export WP_CORE_DIR='/dir/to/wordpress-dev-folder/'
-```
-* Create the test database (adapting the db name / username / password / host if necessary):
-```sh
-bash bin/install-wp-tests.sh wordpress_test root '' localhost latest
 ```
 
 ## JS / Ajax Mode
