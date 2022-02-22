@@ -48,9 +48,9 @@ Each source has its advantages and disadvantages:
 | ----------------------------------------- | :-------: | :--------: | :---------: | :----------: |
 | [HostIP.info](http://hostip.info/)        |   Free    |  Low       | Low<br>(Web-API) | No         |
 | [DB-IP IP to City Lite](https://db-ip.com/db/download/ip-to-city-lite)                 |   Free (attribution requrired)    |  Medium    | High<br>(File) | No         |
-| Maxmind GeoIP2 Lite City/Country database |   Free    |  Medium    | High<br>(File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
-| Maxmind GeoIP2 City/Country database      |   paid monthly    | High       | High<br>(File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
-| Maxmind GeoIP2 Precision                  |  paid per lookup query   | High       | Low<br>(Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
+| [Maxmind GeoIP2 Lite City/Country](https://www.maxmind.com/en/geolite2/signup) |   Free    |  Medium    | High<br>(File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
+| [Maxmind GeoIP2 City/Country](https://www.maxmind.com/en/geoip2-country-database)      |   paid monthly    | High       | High<br>(File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
+| [Maxmind GeoIP2 Precision](https://www.maxmind.com/en/request-service-trial?service_geoip=1)                  |  paid per lookup query   | High       | Low<br>(Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
 | [ipstack](https://ipstack.com/)                                   |  free/paid monthly   | High       | Low<br>(Web-API) | [Yes](https://ipstack.com/product) |
 | [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | paid monthly | High, esp. mobile | Low<br>(Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
 
