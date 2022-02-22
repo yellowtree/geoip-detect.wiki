@@ -52,7 +52,7 @@ Each source has its advantages and disadvantages:
 | Maxmind GeoIP2 City/Country database      |   paid monthly    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
 | Maxmind GeoIP2 Precision                  |  paid per lookup query   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
 | [ipstack](https://ipstack.com/)                                   |  free/paid monthly   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
-| [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | paid monthly | Low (Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
+| [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | paid monthly | High, esp. mobile | Low (Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
 
 Legend:
 * Column _Cost_: The price can depend on several factors: if you need city or country data, if pay per month, per year, or per query, etc. A price per query, of course, is helpful if you don't use it a lot.
