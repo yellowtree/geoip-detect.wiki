@@ -49,18 +49,22 @@ Each source has its advantages and disadvantages:
 | [HostIP.info](http://hostip.info/)        |   Free    |  Low       | Low (Web-API) | No         |
 | [DB-IP IP to City Lite](https://db-ip.com/db/download/ip-to-city-lite)                 |   Free (attribution requrired)    |  Medium    | High (File) | No         |
 | Maxmind GeoIP2 Lite City/Country database |   Free    |  Medium    | High (File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
-| Maxmind GeoIP2 City/Country database      |   relatively high    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
-| Maxmind GeoIP2 Precision                  |  not so high (paid per lookup query)   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
-| [ipstack](https://ipstack.com/)                                   |  [free/not so high](https://ipstack.com/product) (paid monthly)   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
+| Maxmind GeoIP2 City/Country database      |   paid monthly    | High       | High (File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
+| Maxmind GeoIP2 Precision                  |  paid per lookup query   | High       | Low (Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
+| [ipstack](https://ipstack.com/)                                   |  free/paid monthly   | High       | Low (Web-API) | [Yes](https://ipstack.com/product) |
+| [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | paid monthly | Low (Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
 
-* If you choose "DB-IP", you must include a link back to DB-IP.com on pages that display or use results from the database. 
-* If you choose "automatic" and enter the account's license key, this plugin will install "Maxmind GeoIP2 Lite City" and update it weekly. This is the easiest option.
-* If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
-* If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup – which is bad if you have to comply to GDPR.
+Legend:
 * Column _Cost_: The price can depend on several factors: if you need city or country data, if pay per month, per year, or per query, etc. A price per query, of course, is helpful if you don't use it a lot.
 * Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 
 * Column _Registration_: Some services require you to sign up at their website before you can use this datasource.
+
+Additional Notes for certain sources:
+* If you choose "DB-IP", you must include a link back to DB-IP.com on pages that display or use results from the database. 
+* If you choose "automatic" and enter the account's license key, this plugin will install "Maxmind GeoIP2 Lite City" and update it weekly. This is the easiest option.
+* If you choose "manual", you can use any of the file-based Maxmind-Databases. It's recommended that you update the database regularly, for example by using the [shell script provided by Maxmind](http://dev.maxmind.com/geoip/geoipupdate/).
+* If you choose "ipstack", note that the free plan does not allow HTTPS-Encryption of their lookup – which is bad if you have to comply to GDPR.
 
 ## Can I change the time period how long the data is cached?
 
