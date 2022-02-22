@@ -49,14 +49,14 @@ Each source has its advantages and disadvantages:
 | [HostIP.info](http://hostip.info/)        |   Free    |  Low       | Low<br>(Web-API) | No         |
 | [DB-IP IP to City Lite](https://db-ip.com/db/download/ip-to-city-lite)                 |   Free (attribution requrired)    |  Medium    | High<br>(File) | No         |
 | [Maxmind GeoIP2 Lite City/Country](https://www.maxmind.com/en/geolite2/signup) |   Free    |  Medium    | High<br>(File) |  [Yes](https://www.maxmind.com/en/geolite2/signup) |
-| [Maxmind GeoIP2 City/Country](https://www.maxmind.com/en/geoip2-country-database)      |   paid monthly    | High       | High<br>(File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
-| [Maxmind GeoIP2 Precision](https://www.maxmind.com/en/request-service-trial?service_geoip=1)                  |  paid per lookup query   | High       | Low<br>(Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
-| [ipstack](https://ipstack.com/)                                   |  free/paid monthly   | High       | Low<br>(Web-API) | [Yes](https://ipstack.com/product) |
-| [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | paid monthly | High, esp. mobile | Low<br>(Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
+| [Maxmind GeoIP2 City/Country](https://www.maxmind.com/en/geoip2-country-database)      |   Paid monthly    | High       | High<br>(File) | [Yes](https://www.maxmind.com/en/geoip2-country-database) |
+| [Maxmind GeoIP2 Precision](https://www.maxmind.com/en/request-service-trial?service_geoip=1)                  |  Paid per lookup query   | High       | Low<br>(Web-API) | [Yes](https://www.maxmind.com/en/request-service-trial?service_geoip=1) |
+| [ipstack](https://ipstack.com/)                                   |  Free/Paid monthly   | High       | Low<br>(Web-API) | [Yes](https://ipstack.com/product) |
+| [Fastah](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2) | Paid monthly | High, esp. mobile | Low<br>(Web-API) | [Yes](https://aws.amazon.com/marketplace/pp/prodview-k5gjowexrefl2)
 
 Legend:
-* Column _Cost_: The price can depend on several factors: if you need city or country data, if pay per month, per year, or per query, etc. A price per query, of course, is helpful if you don't use it a lot.
-* Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy).
+* Column _Cost_: The price can depend on several factors: if you need city or country data, if pay per month, per year, or per query, etc. A price per query, of course, is helpful if you use a low amount of queries per month.
+* Column _Precision_: To compare the commercial and the free data of Maxmind, see [accuracy stats per country](https://www.maxmind.com/en/geoip2-city-database-accuracy). Accuracy between data sources may differ according to your main target country.
 * Column _Performance_: There are great differences how long a lookup can take. The Web-APIs take 0.5-1 second per Lookup (that's why they are cached for new each IP you request data from), the File-based APIs only about 0.01 second. 
 * Column _Registration_: Some services require you to sign up at their website before you can use this datasource.
 
