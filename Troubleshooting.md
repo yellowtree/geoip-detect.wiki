@@ -45,7 +45,7 @@ This can be because of one of these 3 common problems:
 
 #### Possible solutions:
 
-* Use the [AJAX mode](API: Ajax) instead. It is made for the use-case of site plugins.
+* Use the [AJAX mode](https://github.com/yellowtree/geoip-detect/wiki/API:-AJAX) instead. It is made for the use-case of site plugins.
 * Enable the option `Disable caching a page that contains a shortcode or API call to geo-dependent functions.`. This option should be enabled if you use any kind of site cache ... However, some site cache plugins are ignoring this option (known not to work: WPRocket, Siteground Caching - let me know if you find more of them) - in this case, either use AJAX mode or exclude these pages manually from the site cache ("whitelisting").
 
 
