@@ -45,8 +45,8 @@ This can be because of one of these 3 common problems:
 
 #### Possible solutions:
 
-* Enable the option `Disable caching a page that contains a shortcode or API call to geo-dependent functions.`. This option should be enabled if you use any kind of site cache, or you make sure that those sites are not cached differently.
-* Or: Use the AJAX mode instead (might need some JS programming). It is made for the use-case of site plugins.
+* Use the [AJAX mode](API: Ajax) instead. It is made for the use-case of site plugins.
+* Enable the option `Disable caching a page that contains a shortcode or API call to geo-dependent functions.`. This option should be enabled if you use any kind of site cache ... However, some site cache plugins are ignoring this option (known not to work: WPRocket, Siteground Caching - let me know if you find more of them) - in this case, either use AJAX mode or exclude these pages manually from the site cache ("whitelisting").
 
 
 ## Q3: How can I check if the plugin gets it wrong, or the database provider has the correct information?
