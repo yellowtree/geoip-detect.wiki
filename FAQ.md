@@ -105,7 +105,9 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
 });
 ```
 
-4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal.
+4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal. Also, if you store the geographic information server-side, this should probably be opt-in and the GDPR Privacy Policy should mention what exactly is stored, if you connect it to other data (profiling), how long you store it, and so on.
+
+5. If you want to use this plugin on a opt-in basis ("explicit consent"), the easiest way is to use AJAX mode and then tell the consent manager to block the JS file `plugins/geoip-detect/js/dist/frontend.js` (how this works will depend on which cookie banner tool you are using).
 
 ## What does "Privacy Exclusions" mean?
 
@@ -127,7 +129,7 @@ add_filter('geoip_detect2_maxmind_ccpa_enabled',   '__return_false');
 
 I have decided against trying to make this plugin profitable. Also, the work project I have been developing this for is long finished. If you want to encourage me to keep on maintaining this, and say "thank you for your work", please consider donating for this charity:
 
-[Youth With A Mission, Hainichen, Germany](http://www.jmem-hainichen.de/homepage) is a Christian non-profit organisation whose main aim is to strengthen the value of family in society.
+[Youth With A Mission, Hainichen, Germany](http://www.jmem-hainichen.de/homepage) is a Christian non-profit organisation whose main aim is to strengthen the value of family in society. (Disclaimer: I am employed by that charity now.)
 
 [Paypal Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BSYUZHS8FH3CL)
 
