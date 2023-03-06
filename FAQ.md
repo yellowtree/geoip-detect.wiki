@@ -107,7 +107,7 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($options) {
 
 4. Be especially careful when using geographic information in order to change the pricing amount or other selling options, as this might not be legal. Also, if you store the geographic information server-side, this should probably be opt-in and the GDPR Privacy Policy should mention what exactly is stored, if you connect it to other data (profiling), how long you store it, and so on.
 
-5. If you want to use this plugin on a opt-in basis ("explicit consent"), the easiest way is to use AJAX mode and then tell the consent manager to block the JS file `plugins/geoip-detect/js/dist/frontend.js` (how this works will depend on which cookie banner tool you are using).
+5. If you want to use this plugin on a opt-in basis ("explicit consent"), the easiest way is to use AJAX mode and then tell the consent manager to block the JS file pattern `plugins/geoip-detect/js/dist/frontend` (how this works will depend on which cookie banner tool you are using).
 
 ## What does "Privacy Exclusions" mean?
 
