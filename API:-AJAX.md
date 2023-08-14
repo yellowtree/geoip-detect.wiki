@@ -101,6 +101,20 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
     return $data;
 });
 ```
+#### Frontend Helper Variants
+(Since 5.3.0)
+
+If you are only using the method geoip_detect.get_info(), then you can opt in to a smaller JS file variant. 
+
+```php
+define('GEOIP_DETECT_JS_VARIANT', 'base');
+```
+
+There are three possible variants:
+
+ * `full`: All features (default)
+ * `base`: Only get_info, no shortcodes, no body_class, no overrides ...
+ * `minimal`: Only get_info, but without the Record class (get_info is returning raw json data instead)
 
 ### Storing data that overrides detected data
 (Since 4.0.0)
