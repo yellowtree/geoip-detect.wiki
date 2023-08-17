@@ -101,7 +101,7 @@ add_filter('geoip_detect2_ajax_localize_script_data', function($data) {
     return $data;
 });
 ```
-### Frontend Helper Variants
+### JS Variants
 (Since 5.3.0)
 
 If you are only using the method geoip_detect.get_info(), then you can opt in to a smaller JS file variant. 
