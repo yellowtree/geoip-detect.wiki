@@ -193,3 +193,17 @@ Execute this shortcode as AJAX even if the option `Resolve shortcodes (via AJAX)
 `[geoip_detect2_countries name="mycountry" ajax="0"]`
 
 Generate a countries select with the current country selected in the HTML (no AJAX), even if the option `Resolve shortcodes (via AJAX)` is enabled.
+
+# Events
+
+(Since 5.4.1)
+
+* `geoip-detect-shortcodes-done` - Fired after the shortcode values have been updated
+* `geoip-detect-body-classes-done` - Fired after the body classes have been updated
+
+Example:
+
+```js
+document.getElementsByTagName('body')[0].addEventListener('geoip-detect-body-classes-done', function() { console.log('body class done') });
+document.getElementsByTagName('body')[0].addEventListener('geoip-detect-shortcodes-done', function() { console.log('shortcodes done') });
+```
