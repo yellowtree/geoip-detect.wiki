@@ -198,8 +198,8 @@ Generate a countries select with the current country selected in the HTML (no AJ
 
 (Since 5.4.1)
 
-* `geoip-detect-shortcodes-done` - Fired after the shortcode values have been updated
-* `geoip-detect-body-classes-done` - Fired after the body classes have been updated
+* `geoip-detect-shortcodes-done` - Fired after the shortcode values have been set or updated
+* `geoip-detect-body-classes-done` - Fired after the body classes have been set or updated
 
 Example:
 
@@ -207,3 +207,8 @@ Example:
 document.getElementsByTagName('body')[0].addEventListener('geoip-detect-body-classes-done', function() { console.log('body class done') });
 document.getElementsByTagName('body')[0].addEventListener('geoip-detect-shortcodes-done', function() { console.log('shortcodes done') });
 ```
+
+Note that:
+
+* Both events get fired only if the corresponding feature is enabled in the backend options
+* Both events potentially get fired more than once, e.g. after a call to [set_override](./API:-AJAX#storing-data-that-overrides-detected-data) or when used in combination with [autosave](./API:-Shortcodes).
